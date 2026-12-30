@@ -75,9 +75,10 @@ dialog button{background:#fff}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-content:start}.quick button{flex-direction:column;gap:4px;padding:6px 1px;font-size:13px;line-height:1.05}
 .found{display:flex;flex-direction:column}.found button{flex:none;justify-content:flex-start;gap:12px;padding:4px 10px;font-size:18px;text-align:start}
 #nick{font:25px/1 Bungee,monospace;letter-spacing:.14em;min-height:48px;padding:4px 4px 6px 10px;box-shadow:none;background:#fff}
-#games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#games button{width:auto;min-height:36px;padding:2px;border-radius:12px;font:15px/1 Bungee,Lilita,sans-serif}#games button:first-child{grid-column:span 2}#board{white-space:nowrap}
+#games{display:grid;grid-template-columns:1.35fr repeat(5,minmax(0,1fr));gap:5px}#games button{width:auto;min-width:0;min-height:40px;padding:2px;border-radius:12px;font:14px/1 Bungee,Lilita,sans-serif}#board{white-space:nowrap}
 #tabs button{white-space:nowrap;font-size:16px}.land .nm{display:none}.nowish .land .nm{display:inline;font-size:18px}
 #list li.ghost .who{grid-column:3/-1}.ghost .mid,.ghost .val{display:none}#list.sum li{grid-template-columns:28px minmax(0,1fr) auto}#list.sum .flag{display:inline-block}#list.sum li>span:first-child,#list.sum .mid{display:none}
+#pagebox h2{margin:0;font:24px/1 Bungee,Lilita,sans-serif}#pages{width:100%;display:grid;gap:6px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:2px}#pages button{width:100%;min-height:46px;padding:4px 14px;box-shadow:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:start;font-size:17px}#pages .no{font:19px/1 Bungee,Lilita,sans-serif;color:#7a2238}#pages .ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pages .st{font:15px/1 Bungee,Lilita,sans-serif;color:#7a5050}#pages .full .st{color:#2f7a3a}#pages button[aria-current]{background:var(--gold)}
 #guide{width:min(94vw,410px);max-height:96dvh}#guide h2{margin:0;font:26px/1 Bungee,Lilita,sans-serif}#how2{display:block;min-height:0;flex:0 1 auto;max-width:100%;width:auto;height:auto;object-fit:contain}
 #namebox{width:min(94vw,400px)}#namebox h2{margin:0;font:24px/1 Bungee,Lilita,sans-serif}#nametip{font-size:16px;min-height:1.35em}
 #letters{display:flex;gap:10px}#letters span{width:56px;height:64px;border:4px solid var(--ink);border-radius:12px;background:#fff;font:40px/56px Bungee,monospace;text-align:center}#letters .on{background:var(--gold)}
@@ -90,7 +91,7 @@ dialog button{background:#fff}
 [data-screen=title] #back{padding:2px 9px 4px}[data-screen=title] #back b{display:none}[data-screen=title] #back,[data-screen=result] #back{visibility:visible}
 .nowish .pick{display:none}.nowish .land{width:100%}#pic:not([src]){aspect-ratio:4/5;width:240px;background:#e8dcc0}
 [hidden]{display:none!important}
-@media (max-height:620px){#send{min-height:58px;font-size:25px}#postbar{gap:8px}.main{min-height:54px;font-size:22px}button,.btn{min-height:46px;font-size:19px}#result{gap:8px}#card{max-height:calc(100% - 178px)}#scorebox,#landbox{height:94dvh;padding:10px 12px}#scorebox{gap:6px}#scorebox h2{display:none}.tabs button{min-height:40px}#games button{min-height:32px}.quick button{min-height:0;padding:4px 1px}#home p,#title p{font-size:17px;margin-bottom:8px}#best{margin-top:4px!important}}
+@media (max-height:620px){#send{min-height:58px;font-size:25px}#postbar{gap:8px}.main{min-height:54px;font-size:22px}button,.btn{min-height:46px;font-size:19px}#result{gap:8px}#card{max-height:calc(100% - 178px)}#scorebox,#landbox{height:94dvh;padding:10px 12px}#scorebox{gap:6px}#scorebox h2{font-size:18px}.tabs button{min-height:40px}#games{outline:0;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:46px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;padding-bottom:3px;flex:none}#games::-webkit-scrollbar{display:none}#games button{min-height:38px;font-size:12px}.quick button{min-height:0;padding:4px 1px}#home p,#title p{font-size:17px;margin-bottom:8px}#best{margin-top:4px!important}}
 @media (min-width:700px) and (max-height:620px){#result{flex-flow:column wrap;align-content:center;column-gap:28px}#card{max-height:100%;height:100%;margin:0}#result button,#result .btn{width:280px}}
 @media (prefers-reduced-motion:no-preference){
 .panel{transition:opacity .2s}
@@ -136,7 +137,7 @@ dialog button{background:#fff}
   <div class="links"><a id="mv" class="btn" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.500z" fill="#c8323c" stroke="#2a1820" stroke-width="2.500" stroke-linejoin="round"/></svg><span></span></a><a id="more2" class="btn" hidden>Play more games</a></div>
 </section>
 <section id="pause" class="panel"><span id="calm">Midnight can wait.</span><button id="resume" class="main" type="button">Keep eating</button><button id="quit" type="button">Back to passport</button></section>
-<button id="back" type="button" aria-label="Open my passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500" fill="#a83c50" stroke="#2a1820" stroke-width="2.200"/><circle cx="12" cy="9.500" r="3.400" fill="none" stroke="#ffd05a" stroke-width="1.700"/><path d="M8.500 17h7" stroke="#ffd05a" stroke-width="1.900" stroke-linecap="round"/></svg><b id="tally">0/8</b></button>
+<button id="back" type="button" aria-label="Open my passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500" fill="#a83c50" stroke="#2a1820" stroke-width="2.200"/><circle cx="12" cy="9.500" r="3.400" fill="none" stroke="#ffd05a" stroke-width="1.700"/><path d="M8.500 17h7" stroke="#ffd05a" stroke-width="1.900" stroke-linecap="round"/></svg><b id="tally">0/17</b></button>
 <button id="mute" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1820" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="#ffd05a"/><path class="soft" d="M15.500 9.500c1.300 1.500 1.300 3.500 0 5"/><path class="loud" d="M18.400 7c2.700 3 2.700 7 0 10"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <div id="tag" role="status" hidden></div>
 <button id="hint" type="button" hidden>No music? Tap here</button>
@@ -149,6 +150,7 @@ dialog button{background:#fff}
   <div id="pane"><ol id="list"></ol><p id="empty">No games here yet. Go play one.</p></div>
   <div id="postbar"><button id="send" form="join">Post</button><button id="closeScores" type="button">Back</button></div></dialog>
 <dialog id="landbox" aria-label="Pick a country"><h2>Play for</h2><input id="seek" type="search" placeholder="Search: ta, 台灣, usa" aria-label="Search countries" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="lands"></div><div class="two"><button id="noland" type="button">No country</button><button id="closeLands" type="button">Back</button></div></dialog>
+<dialog id="pagebox" aria-labelledby="pageT"><h2 id="pageT">All my pages</h2><div id="pages"></div><button id="closePages" type="button">Back</button></dialog>
 <dialog id="guide" aria-labelledby="guideT"><h2 id="guideT">How to slurp</h2><canvas id="how2" width="1000" height="1110" role="img"></canvas><button id="gotit" class="main" type="button">Got it!</button></dialog>
 <dialog id="namebox" aria-label="Your four letters"><h2>Your 4 letters</h2><div id="letters" role="status"></div><p id="nametip"></p><div id="keys"></div><div class="two"><button id="closeName" type="button">Back</button><button id="okname" type="button">OK</button></div></dialog>
 <div id="say" class="sr" aria-live="polite"></div>
@@ -166,6 +168,11 @@ module.exports = {
   MV_URL: 'https://youtube.com/playlist?list=PLIVhbv2EYt8Q', // 「看 MV」按鈕的連結。有第一集單支影片的網址時換成那一支會更好
   TRUCK_URLS: ['truck-maiden.mp3', 'truck-elise.mp3'], // 台灣關的垃圾車音樂：少女的祈禱、給愛麗絲，每次隨機一首。想換成自己錄的，用同檔名的 mp3 蓋過去就好
   EP2_URL: 'ep2.mp3', // 第二集的歌：和首頁放在同一個資料夾，翻到護照第二頁才會下載
+  EP3_URL: 'ep3.mp3', // 第三集的歌：同上，翻到第三頁才會下載
+  EP4_URL: 'ep4.mp3', // 第四集的歌：同上，翻到第四頁才會下載
+  EP5_URL: 'ep5.mp3', // 第五集的歌：同上，翻到第五頁才會下載
+  EP6_URL: 'ep6.mp3', // 第六集的歌：同上，翻到第六頁才會下載
+  EP7_URL: 'ep7.mp3', // 第七集的歌：同上，翻到第七頁才會下載
   GAME_URL: '', // 遊戲放上網之後的網址；留空就自動用當下的網址
   BOARD_URL: 'https://script.google.com/macros/s/AKfycbxtlul54Y6KYo0nrnZk8FMhH_kxUaenW5YSTnRSlHKFJEgSBS04BPdvdUCefd6wHOmK/exec', // 全球榜的網址（Google Apps Script 部署後拿到的 https://script.google.com/macros/s/……/exec）；留空就只有手機上的個人紀錄
 };
@@ -184,7 +191,12 @@ const RULES = {
   months: rounds => rounds.reduce((a, r) => a + r[0], 0),
   // 其他關：每成功一次最多 per 分（越準、越險、越快越高），過關再加最多 bonus。of = 一共幾次。滿分都是 5000 上下，和葡萄吃滿三年差不多
   stops: { jp: { of: 8, per: 500, bonus: 1000 }, dk: { of: 24, per: 170, bonus: 900 }, gr: { of: 27, per: 150, bonus: 900 }, it: { of: 20, per: 200, bonus: 1000 },
-    th: { of: 8, per: 500, bonus: 1000 }, tw: { of: 24, per: 170, bonus: 900 }, de: { of: 50, per: 80, bonus: 1000 } },
+    th: { of: 8, per: 500, bonus: 1000 }, tw: { of: 24, per: 170, bonus: 900 }, de: { of: 50, per: 80, bonus: 1000 },
+    fi: { of: 30, per: 135, bonus: 950 }, bg: { of: 30, per: 135, bonus: 950 }, ar: { of: 25, per: 160, bonus: 1000 },
+    au: { of: 8, per: 500, bonus: 1000 }, xm: { of: 24, per: 170, bonus: 900 }, xs: { of: 24, per: 170, bonus: 900 },
+    is: { of: 26, per: 155, bonus: 950 }, ch: { of: 24, per: 170, bonus: 900 }, gb: { of: 24, per: 170, bonus: 900 },
+    in: { of: 8, per: 500, bonus: 1000 }, tr: { of: 12, per: 340, bonus: 920 }, nl: { of: 24, per: 170, bonus: 900 },
+    mx: { of: 24, per: 170, bonus: 900 }, br: { of: 24, per: 170, bonus: 900 }, ca: { of: 12, per: 340, bonus: 920 } },
 };
 module.exports = RULES;
 };
@@ -318,12 +330,13 @@ function autoIk(sx, sy, a, A, B, side) {
 function arm(ctx, cfg, side, a, o = {}) {
   const k = cfg.bw || 1, sx = side * 82 * k, sy = -188, A = 122, B = 112;
   const q = autoIk(sx, sy, a, A, B, side), lw = 6, w1 = (cfg.armW || 50), w2 = w1 * .84;
-  const ang = Math.atan2(q.ty - q.ey, q.tx - q.ex), slv = cfg.sleeve, long = cfg.sleeveLen !== 'short';
+  const ang = Math.atan2(q.ty - q.ey, q.tx - q.ex), slv = side > 0 && cfg.sleeveR || cfg.sleeve, long = cfg.sleeveLen !== 'short';
   const P = [[sx, sy], [lerp(sx, q.ex, .55) + side * 3, lerp(sy, q.ey, .55)], [q.ex, q.ey], [lerp(q.ex, q.tx, .5), lerp(q.ey, q.ty, .5)], [q.tx, q.ty]];
-  const hd = () => at(ctx, q.tx, q.ty, ang + (a.hr || 0), cfg.handS || 1.02, c => { if (a.item && a.itemBack) a.item(c); drawHand(c, a.hand || 'relax', cfg.skin, a.flip ?? (Math.cos(ang) < 0 ? -1 : 1)); if (a.item && !a.itemBack) a.item(c); });
+  const hd = () => at(ctx, q.tx, q.ty, ang + (a.hr || 0), cfg.handS || 1.02, c => { if (a.item && a.itemBack) a.item(c); drawHand(c, a.hand || 'relax', cfg.skin, a.flip ?? (Math.cos(ang) < 0 ? -1 : 1)); cfg.wrist && cfg.wrist(c); if (a.item && !a.itemBack) a.item(c); });
   if (a.handUnder !== false) hd();
   const seg = (pts, w, c) => ln(ctx, pts, w, c);
-  if (long) {
+  if (cfg.bare) { seg(P, w2 * .9 + lw * 2); seg(P, w2 * .9, cfg.skin); ctx.save(); ctx.globalAlpha = .3; ln(ctx, [[P[1][0], P[1][1] + 12], [q.ex, q.ey + 11], [P[3][0], P[3][1] + 9]], 8, mix(cfg.skin, '#a03a3a', .5)); ctx.restore(); }
+  else if (long) {
     const pe = [lerp(q.ex, q.tx, .93), lerp(q.ey, q.ty, .93)];
     seg([P[0], P[1], P[2]], w1 + lw * 2); seg([P[2], P[3], pe], w2 + lw * 2);
     seg([P[0], P[1], P[2]], w1, slv); seg([P[2], P[3], pe], w2, slv);
@@ -342,6 +355,7 @@ function arm(ctx, cfg, side, a, o = {}) {
 function leg(ctx, cfg, side, f) {
   const sx = side * 34 * (cfg.bw || 1), sy = 6, q = ik(sx, sy, f.x, f.y, 145, 143, f.bend ?? -side * .999), w = cfg.legW || 62, c = cfg.pants, lw = 6;
   const P = [[sx, sy], [lerp(sx, q.ex, .5), lerp(sy, q.ey, .5)], [q.ex, q.ey], [lerp(q.ex, q.tx, .5), lerp(q.ey, q.ty, .5)], [q.tx, q.ty - 6]];
+  if (cfg.bareleg) { const lp = [P[0], P[2], P[4]]; at(ctx, q.tx, q.ty, f.rot || 0, [f.dir ?? side, 1], x => { sh(x, [[-26, -16], [4, -22], [30, -4], [62, 4], [66, 18], [-24, 19], [-30, 4]], cfg.skin, 6); for (let i = 0; i < 4; i++) ln(x, [[44 + i * 6, 4 + i], [47 + i * 6, 12]], 3, mix(cfg.skin, '#8a2f2f', .5)); }); ln(ctx, lp, 40 + 12); ln(ctx, lp, 40, cfg.skin); ln(ctx, [[q.ex - 10, q.ey], [q.ex, q.ey + 6], [q.ex + 10, q.ey]], 3.5, mix(cfg.skin, '#8a2f2f', .5)); return; }
   // 鞋
   at(ctx, q.tx, q.ty, f.rot || 0, [f.dir ?? side, 1], x => { if (cfg.flip) { sh(x, [[-26, -18], [4, -22], [30, -6], [60, 4], [68, 16], [-24, 18], [-30, 4]], cfg.skin, 6); rr(x, -32, 14, 104, 12, 6, '#f6f2ea', 5); rr(x, -30, 20, 100, 7, 3, '#2f6ad0'); ln(x, [[-2, 12], [16, -12], [46, -4], [54, 12]], 15); ln(x, [[-2, 12], [16, -12], [46, -4], [54, 12]], 8, cfg.flip); return; } sh(x, [[-26, -20], [8, -26], [30, -10], [62, 2], [66, 20], [-24, 20], [-30, 4]], cfg.shoe, 6); rr(x, -29, 13, 96, 13, 6, cfg.sole || '#f6ead2', 5); ln(x, [[12, -16], [22, -20]], 4, '#fff4dd'); ln(x, [[22, -10], [32, -14]], 4, '#fff4dd'); });
   if (cfg.skirt) { ln(ctx, P, 34 + 10); ln(ctx, P, 34, cfg.stocking || cfg.skin); return; }
@@ -416,6 +430,7 @@ function head(ctx, cfg, p) {
   // 鼻
   const nx = k * 42, nyy = 24 + ny, ns = cfg.nose || 1, d = k >= -.05 ? 1 : -1;
   ctx.save(); ctx.translate(nx, nyy); ctx.scale(d * ns, ns); ctx.globalAlpha = .4; sh(ctx, [[-8, -18], [6, -4], [14, 8], [2, 13], [-12, 10]], sd); ctx.globalAlpha = 1; ln(ctx, [[4, -14], [9, -2], [15, 8], [4, 14], [-7, 12]], 5, mix(sk, '#4a1622', .72)); ctx.restore();
+  cfg.noseMark && cfg.noseMark(S, nx, nyy); // Tilly 鼻樑上的白色防曬泥
   mouth(ctx, cfg, p, fx * 1.05, 54 + ny, 1 - Math.abs(k) * .12);
   cfg.beard && cfg.beard(S, fx, ny);
   if (cfg.glasses) { for (const s of [-1, 1]) rr(ctx, fx + s * es - 27, ey - 25, 54, 50, 22, 'rgba(255,255,255,.18)', 5, cfg.glasses); ln(ctx, [[fx - 8, ey], [fx + 8, ey]], 5, cfg.glasses); }
@@ -426,6 +441,7 @@ function head(ctx, cfg, p) {
   const bh = p.brow || 0, ba = p.browA || 0, bc = cfg.browC || cfg.hair, bw = cfg.browW || 9;
   for (const s of [-1, 1]) { const q = s < 0 ? sL : sR, up = (s < 0 ? p.browL : p.browR) ?? bh; at(ctx, fx + s * es * q, ey - 37 - up * 15, s * (-ba * .42) , [q, 1], c => { ln(c, [[-s * 22, 3], [0, -4 - Math.max(0, up) * 3], [s * 22, 3]], bw + 4); ln(c, [[-s * 22, 3], [0, -4 - Math.max(0, up) * 3], [s * 22, 3]], bw, bc); }); }
   if (p.sweat) for (let i = 0; i < 3; i++) { const q = (t * 1.1 + i * .37) % 1; ctx.globalAlpha = 1 - q; at(ctx, (i % 2 ? 1 : -1) * (84 + i * 6 + q * 26), -44 + i * 26 - Math.sin(q * PI) * 24, (i % 2 ? -.5 : .5), .9, c => { c.beginPath(); c.moveTo(0, -18); c.bezierCurveTo(16, 4, 10, 16, 0, 16); c.bezierCurveTo(-10, 16, -16, 4, 0, -18); paint(c, '#a8e2ff', 4); }); ctx.globalAlpha = 1; }
+  cfg.paintHead && cfg.paintHead(S); // 第六集起臉上的色粉
   p.hat && p.hat(S);
 }
 // ---------- 主角外觀 ----------
@@ -443,12 +459,12 @@ function heroHairFront(S) {
   ctx.save(); ctx.globalAlpha = .8; for (const [a, b, c, d, e, f, w] of [[-58, -78, -46, -108, -14, -120, 7], [-30, -74, -14, -100, 14, -112, 6], [14, -80, 30, -102, 54, -108, 6], [-18 + k * 14, -52, -8 + k * 14, -74, 6, -88, 5], [54, -70, 66, -80, 74, -78, 4]]) ln(ctx, [[a, b], [c, d], [e, f]], w, hi); ctx.restore();
   ctx.save(); ctx.globalAlpha = .55; for (const a of [[-40, -58, -34, -80, -24, -96], [20, -60, 24, -80, 20, -98], [44, -58, 48, -76, 44, -92]]) ln(ctx, [[a[0] + k * 14, a[1]], [a[2] + k * 12, a[3]], [a[4], a[5]]], 4, dk(h, .5)); ctx.restore();
 }
-// 外套上衣
-function jacket(ctx, cfg, p) {
-  const b = (p.bt || 0) * 22, c = cfg.sleeve, cd = dk(c, .22), st = '#f2b45e', lw = 6.5;
-  // T 恤
-  sh(ctx, [[-60, -205], [0, -190], [60, -205], [78, -100], [70, 8], [-70, 8], [-78, -100]], cfg.tee, lw);
-  clip(ctx, x => spline(x, [[-60, -205], [0, -190], [60, -205], [78, -100], [70, 8], [-70, 8], [-78, -100]]), x => {
+// T 恤：cfg.teeP 換形狀（外套綁腰時整件露出來）、cfg.teeArt 換圖案（第六集起是扎染）
+const TEE = [[-60, -205], [0, -190], [60, -205], [78, -100], [70, 8], [-70, 8], [-78, -100]];
+function tee(ctx, cfg, p, lw) {
+  const b = (p.bt || 0) * 22, P = cfg.teeP || TEE; sh(ctx, P, cfg.tee, lw);
+  clip(ctx, x => spline(x, P), x => {
+    if (cfg.teeArt) cfg.teeArt(x, b, p); else {
     // 原創圖案：旅行箱長了翅膀
     at(x, b * .8, -98, 0, .92, q => {
       el(q, 0, 0, 47, 47, '#ee6a43'); el(q, 0, 0, 47, 47, null, 4, '#c94a30'); for (let i = 0; i < 9; i++) { ln(q, [[-46, 16 + i * 0], [46, 16]], 0.01); }
@@ -456,10 +472,16 @@ function jacket(ctx, cfg, p) {
       rr(q, -22, -16, 44, 38, 7, '#ffc845', 5); rr(q, -9, -26, 18, 10, 4, null, 4.5); ln(q, [[-10, -16], [-10, 22]], 4); ln(q, [[10, -16], [10, 22]], 4);
     });
     txt(x, 'LOST', b * .8, -34, 30, '#2f5480', { font: 'Bungee' });
+    }
     x.globalAlpha = .2; rect2(x, 30 + b, -210, 60, 230, '#5a2a5a'); rect2(x, -90 + b, -210, 34, 230, '#5a2a5a'); x.globalAlpha = 1;
     ln(x, [[-34, -196], [0, -180], [34, -196]], 9, dk(cfg.tee, .12));
   });
   ln(ctx, [[-36, -202], [0, -184], [36, -202]], 5);
+}
+// 外套上衣
+function jacket(ctx, cfg, p) {
+  const b = (p.bt || 0) * 22, c = cfg.sleeve, cd = dk(c, .22), st = '#f2b45e', lw = 6.5;
+  tee(ctx, cfg, p, lw);
   // 左右前襟
   for (const s of [-1, 1]) {
     const P = [[s * 28, -206, 1], [s * 66, -212], [s * 100, -194], [s * 104, -130], [s * 96, -60], [s * 92, 14, 1], [s * 40 + b, 14, 1], [s * 46 + b, -70], [s * 48 + b, -140]];
@@ -519,6 +541,7 @@ function person(ctx, cfg, p) {
   const body = fn => { ctx.save(); ctx.rotate(p.lean); fn(); ctx.restore(); };
   if (p.legs !== false && p.noleg !== true) { const l = p.legs || {}; leg(ctx, cfg, -1, Object.assign({ x: -42, y: 292 }, l.L)); leg(ctx, cfg, 1, Object.assign({ x: 42, y: 292 }, l.R)); }
   body(() => {
+    if (cfg.hairFar) { ctx.save(); ctx.translate((p.turn || 0) * 8 + (p.hx || 0), -226 - (p.neck || 0) + (p.hy || 0)); ctx.rotate(p.hr - p.lean * .5); const hs = (cfg.headS || 1) * (p.headS || 1); ctx.scale(hs, hs); ctx.translate(0, -92); cfg.hairFar({ ctx, cfg, p, k: clamp(p.turn || 0, -1, 1), sway: p.sway || [0, 0, t * 3] }); ctx.restore(); } // 垂在身體後面的長髮
     if (cfg.pack && p.pack !== false) backpack(ctx, p);
     if (aL.z === 'back') arm(ctx, cfg, -1, aL); if (aR.z === 'back') arm(ctx, cfg, 1, aR);
     if (p.legs !== false && !cfg.skirt) { sh(ctx, [[-70, -20], [70, -20], [74, 26], [40, 46], [0, 40], [-40, 46], [-74, 26]], cfg.pants, 6); }
@@ -574,7 +597,7 @@ const OFFICER = { seed: 7, skin: '#c98f68', hair: '#241c22', iris: '#3a2a20', sl
 // 路人：隨機配色
 function crowdCfg(i) { const r = L.rng(i * 13 + 3), pick = a => a[Math.floor(r() * a.length)]; const col = pick(['#d9534a', '#3d7a9b', '#e8a33c', '#6a9b5a', '#8a5aa8', '#d9708a', '#f4ead2', '#3a4f86']), hair = pick(['#2b1d1c', '#5a3420', '#c8843a', '#8d8a90', '#a8482a', '#3a2a40']), sk = pick(['#f3c0a0', '#e0a878', '#b97a52', '#8a5638', '#eebf92']); const long = r() > .5;
   return { seed: i, skin: sk, hair, sleeve: col, cuff: dk(col, .15), pants: '#3a3a4a', shoe: '#3a2a34', jaw: .94 + r() * .14, nose: .85 + r() * .4, lashes: long, outfit: simpleTop(col), hairBack: long ? S => sh(S.ctx, [[-80, -80], [-108, -10], [-98, 70], [-60, 88], [60, 88], [98, 70], [108, -10], [80, -80], [0, -130]], dk(hair, .1), 6.5) : null, hairFront: S => cap(S, hair, -46 - r() * 0), beard: !long && i % 3 === 0 ? fullBeard(hair) : null }; }
-module.exports = { BARISTA, CHEF, FREJA, LARS, YIAYIA, MAMA, OFFICER, crowdCfg, simpleTop, cap, stache,  person, head, HERO, walk, heart, star, locks, drawHand, PATCH, backpack, ik, OUT, CIN };
+module.exports = { BARISTA, CHEF, FREJA, LARS, YIAYIA, MAMA, OFFICER, crowdCfg, simpleTop, cap, stache,  person, head, tee, HERO, walk, heart, star, locks, drawHand, PATCH, backpack, ik, OUT, CIN };
 };
 // ===== art/props.js =====
 MOD['props.js'] = (module, require) => {
@@ -737,12 +760,12 @@ function mapwall(c, w, h) {
   for (const [x, y, sx, sy, sd] of [[-330, -560, 330, 220, 1], [-420, -90, 170, 230, 2], [260, -640, 300, 170, 3], [120, -160, 210, 260, 4], [470, -330, 320, 250, 5], [430, 260, 190, 120, 6], [-300, 420, 260, 190, 7], [160, 560, 300, 170, 8]]) { const P = []; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, q = .72 + h1(i + sd * 20) * .5; P.push([x + Math.cos(a) * sx * q, y + Math.sin(a) * sy * q]); } sh(c, P.map(p => [p[0] + 10, p[1] + 14]), 'rgba(10,40,60,.35)'); sh(c, P, ['#f2c46a', '#e88a5a', '#f0d79a', '#d9705a', '#a8c47a', '#f2c46a', '#e88a5a', '#f0d79a'][sd - 1], 7); }
 }
 // 到站牌（MV 左上角的斜印章）
-function slate(c, name, sub, col) { rr(c, -218, -96, 436, 192, 18, 'rgba(248,238,214,.96)', 0); rr(c, -206, -84, 412, 168, 12, null, 8, col); txt(c, name, 0, -18, name.length > 8 ? 50 : 66, col, { font: 'Bowlby' }); txt(c, sub, 0, 46, 36, col, { font: 'Elite' }); }
+function slate(c, name, sub, col) { rr(c, -218, -96, 436, 192, 18, 'rgba(248,238,214,.96)', 0); rr(c, -206, -84, 412, 168, 12, null, 8, col); txt(c, name, 0, -18, name.length > 10 ? 45 : name.length > 8 ? 50 : 66, col, { font: 'Bowlby' }); txt(c, sub, 0, 46, 36, col, { font: 'Elite' }); }
 module.exports = { cloud, steam, cup, bowl, stampTool, passportCover, plane2, deskBG, ramenBG, lantern, noren, nyhavn, flagline, pole, rope, puff, pastry, greece, evilEye, spit, churro, mapwall, slate, cafe, machine, stomach, JP, CIN };
 };
 // ===== art/stamps.js =====
 MOD['stamps.js'] = (module, require) => {
-// 五國的印章。三個等級：1 單色油墨、2 雙色、3 燙金。形狀和顏色跟 MV 護照頁上的印章同一套，中間換成各國自己的東西
+// 每一關的印章。三個等級：1 單色油墨、2 雙色、3 燙金。形狀和顏色跟 MV 護照頁上的印章同一套，中間換成各國自己的東西
 const L = require('./lib.js'), K = require('./char.js'), Q = require('./props.js');
 const { TAU, PI, clamp, rng, mix, rgba, sh, ln, poly, el, rr, rect, lg, at, clip, txt, paint, spline, createCanvas } = L;
 const GRADE = ['', 'TOURIST', 'LOCAL', 'LEGEND'];
@@ -784,21 +807,54 @@ const ART = {
     rr(c, -162, -112, 324, 226, 18, null, 10, i); rr(c, -146, -96, 292, 194, 10, null, 4, i); at(c, -4, -30, 0, 1, z => { rr(z, -92, -44, 118, 74, 10, two ? b : null, 8, i); for (const x of [-64, -34, -4]) ln(z, [[x, -30], [x, 16]], 5, i); sh(z, [[32, 30, 1], [32, -26, 1], [66, -26, 1], [88, 2, 1], [88, 30, 1]], two ? b : null, 8, i); sh(z, [[44, -12, 1], [62, -12, 1], [74, 4, 1], [44, 4, 1]], two ? '#bfe4f4' : null, 5, i); for (const x of [-58, 58]) { el(z, x, 36, 15, 15, '#fff8ea', 7, i); } ln(z, [[104, -24, 1], [104, -62, 1], [128, -68, 1], [128, -32, 1]], 6, i); el(z, 97, -22, 8, 6, i); el(z, 121, -30, 8, 6, i); }); txt(c, 'TAIWAN', 0, 50, 42, i, { font: 'Bowlby' }); txt(c, 'TRASH ON TIME', 0, 82, 22, i, { font: 'Elite' }); } },
   de: { ink: '#8a4a1c', two: '#3f7ab8', edge: c => poly2(c, oct(148)), draw(c, i, b, two) {
     poly(c, oct(146), null, 10, i); poly(c, oct(129), null, 4, i); at(c, 0, -34, 0, 1, z => { z.beginPath(); z.arc(-8, 0, 58, .5, TAU - .75); z.lineTo(8, -14); z.lineTo(22, 4); z.closePath(); paint(z, two ? '#fff8ea' : null, 9, i); z.beginPath(); z.arc(-8, 0, 36, .75, TAU - 1); paint(z, null, two ? 7 : 4, b); if (two) K.heart(z, -14, 2, 13, '#d8402f'); for (const P of [[[56, -40], [84, -46], [74, -18]], [[64, 4], [94, 0], [84, 28], [62, 24]], [[40, 42], [62, 44], [48, 64]]]) poly(z, P, two ? b : null, 6, i); }); txt(c, 'GERMANY', 0, 52, 38, i, { font: 'Bowlby' }); txt(c, 'NO GLASS, BRO', 0, 88, 24, i, { font: 'Elite' }); } },
-  // 第三集的三國：還沒做，只有鎖著時看得到的輪廓（字樣和第三集 MV 一樣）
-  fi: { ink: '#1f7a8a', edge: c => spline(c, tri(1.04)), draw(c, i) { sh(c, tri(1), null, 10, i); sh(c, tri(.86), null, 4, i); at(c, 0, -30, 0, 1, z => { sh(z, [[-40, 20, 1], [40, 20, 1], [30, 56, 1], [-30, 56, 1]], null, 8, i); for (const x of [-22, 4, 30]) ln(z, [[x, 4], [x - 9, -14], [x + 3, -34], [x - 5, -52]], 7, i); }); txt(c, 'FINLAND', 0, 66, 34, i, { font: 'Bowlby' }); txt(c, '+100C / -10C', 0, 98, 25, i, { font: 'Elite' }); } },
-  bg: { ink: '#2f7a3a', edge: c => c.roundRect(-160, -90, 320, 180, 16), draw(c, i) { rr(c, -158, -88, 316, 176, 16, null, 10, i); rr(c, -142, -72, 284, 144, 9, null, 4, i); for (const g of [-1, 1]) sh(c, [[g * 116, -44, 1], [g * 134, -24, 1], [g * 116, -4, 1]], i); el(c, 0, -28, 26, 28, null, 7, i); for (const g of [-1, 1]) el(c, g * 9, -32, 4, 5, i); ln(c, [[-10, -14], [0, -18], [10, -14]], 5, i); for (const g of [-1, 1]) ln(c, [[g * 48, -48], [g * 62, -26], [g * 48, -6]], 6, i); txt(c, 'BULGARIA', 0, 26, 38, i, { font: 'Bowlby' }); txt(c, 'NOD = NO', 0, 56, 26, i, { font: 'Elite' }); } },
-  ar: { ink: '#2d5fa8', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i) { ring(c, 148, 10, i); ring(c, 132, 4, i); at(c, 0, -34, 0, 1, z => { sh(z, [[-34, -26, 1], [34, -26, 1], [46, 14], [24, 50], [-24, 50], [-46, 14]], null, 9, i); el(z, 0, -28, 35, 9, null, 6, i); ln(z, [[6, -26], [30, -84], [50, -88]], 9, i); }); txt(c, 'ARGENTINA', 0, 54, 32, i, { font: 'Bowlby' }); txt(c, 'DO NOT STIR', 0, 90, 24, i, { font: 'Elite' }); } },
+  // 第三集的三國：字樣和第三集 MV 護照頁上的印章一樣
+  fi: { ink: '#1f7a8a', two: '#e8642f', edge: c => spline(c, tri(1.04)), draw(c, i, b, two) { sh(c, tri(1), null, 10, i); sh(c, tri(.86), null, 4, i);
+    at(c, 0, -34, 0, .94, z => { // 木桶冒著熱氣，旁邊是雪花
+      for (const x of [-24, 0, 24]) ln(z, [[x, -8], [x - 8, -24], [x + 4, -42], [x - 4, -60]], 7, two ? b : i); sh(z, [[-42, 0, 1], [42, 0, 1], [34, 62, 1], [-34, 62, 1]], two ? '#e0a468' : null, 7, i); for (const x of [-14, 14]) ln(z, [[x, 6], [x * .9, 56]], 4, i); for (const y of [16, 46]) ln(z, [[-39, y], [39, y]], 6, i); if (two) { sh(z, [[-34, 30, 1], [34, 30, 1], [34, 40, 1], [-34, 40, 1]], '#fff8ea', 0); }
+      for (const g of [-1, 1]) at(z, g * 74, 46, 0, 1, y => { for (let k = 0; k < 3; k++) at(y, 0, 0, k * PI / 3, 1, q => { ln(q, [[0, -19], [0, 19]], 5, two ? '#3f9ad0' : i); for (const e of [-1, 1]) ln(q, [[-6, e * 17], [0, e * 10], [6, e * 17]], 3.5, two ? '#3f9ad0' : i); }); }); });
+    txt(c, 'FINLAND', 0, 66, 34, i, { font: 'Bowlby' }); txt(c, '+100C / -10C', 0, 98, 25, i, { font: 'Elite' }); } },
+  bg: { ink: '#2f7a3a', two: '#d8402f', edge: c => c.roundRect(-164, -112, 328, 224, 16), draw(c, i, b, two) { rr(c, -162, -112, 324, 226, 18, null, 10, i); rr(c, -146, -96, 292, 194, 10, null, 4, i);
+    for (const x of [-122, 122]) for (let k = 0; k < 6; k++) at(c, x, -72 + k * 29, PI / 4, 1, z => rect(z, -7, -7, 14, 14, k % 2 ? i : two ? b : i)); // 桌布邊的花紋
+    at(c, 0, -34, 0, 1, z => { for (const g of [-1, 1]) at(z, g * 20, 4, 0, 1, q => { q.globalAlpha *= .34; el(q, 0, 0, 34, 38, null, 5, i); q.globalAlpha /= .34; }); el(z, 0, 4, 34, 38, two ? '#fff3dc' : '#fff8ea', 7, i); sh(z, [[-34, -4], [-30, -36], [-12, -50, 1], [-4, -40], [8, -54, 1], [16, -40], [32, -46, 1], [35, -4], [16, -18], [-14, -16]], two ? '#7a4a28' : i, 0); for (const g of [-1, 1]) el(z, g * 12, 4, 4.5, 6, i); ln(z, [[-12, 20], [0, 26], [12, 20]], 5, i); for (const g of [-1, 1]) { ln(z, [[g * 62, 4], [g * 88, 4]], 8, two ? b : i); sh(z, [[g * 84, -12, 1], [g * 104, 4, 1], [g * 84, 20, 1]], two ? b : i); } });
+    txt(c, 'BULGARIA', 0, 46, 38, i, { font: 'Bowlby' }); txt(c, 'NOD = NO', 0, 80, 27, i, { font: 'Elite' }); } },
+  ar: { ink: '#2d5fa8', two: '#e0a020', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i, b, two) { ring(c, 148, 10, i); ring(c, 132, 4, i); for (let k = 0; k < 16; k++) { const a = PI + (k + .5) / 16 * PI; ln(c, [[Math.cos(a) * 98, -14 + Math.sin(a) * 92], [Math.cos(a) * 118, -14 + Math.sin(a) * 108]], k % 2 ? 4 : 7, two ? b : i); } // 太陽的光芒
+    at(c, 0, -36, 0, 1, z => { ln(z, [[6, -26], [26, -80], [48, -86]], 11, i); if (two) ln(z, [[6, -26], [26, -80], [48, -86]], 4, '#fff8ea'); sh(z, [[-34, -28, 1], [34, -28, 1], [48, 14], [26, 52], [-26, 52], [-48, 14]], two ? '#c8743a' : '#fff8ea', 8, i); for (let k = -1; k < 2; k++) poly(z, [[k * 26 - 12, 16], [k * 26, 0], [k * 26 + 12, 16], [k * 26, 32]], two ? '#fff3dc' : null, 4, i); el(z, 0, -30, 36, 9, two ? '#5a9a3a' : '#fff8ea', 6, i); });
+    txt(c, 'ARGENTINA', 0, 54, 32, i, { font: 'Bowlby' }); txt(c, 'DO NOT STIR', 0, 88, 24, i, { font: 'Elite' }); } },
+  // 第四集的澳洲三關
+  au: { ink: '#b8642a', two: '#4a1f12', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i, b, two) { ring(c, 148, 10, i); ring(c, 132, 4, i); at(c, 0, -30, 0, .56, z => { const P = [[-100, 84, 1], [-100, -30], [-118, -74], [-80, -106], [0, -112], [80, -106], [118, -74], [100, -30], [100, 84, 1]]; sh(z, P, two ? '#ffe08a' : null, 17, i); for (const y of [-52, -16, 20, 54]) ln(z, [[-66, y], [-20, y - 14], [26, y - 2], [68, y - 12]], 14, two ? b : i); }); txt(c, 'AUSTRALIA', 0, 54, 32, i, { font: 'Bowlby' }); txt(c, 'JUST A LITTLE', 0, 88, 22, i, { font: 'Elite' }); } },
+  xm: { ink: '#2d5fa8', two: '#e8642f', edge: c => poly2(c, oct(148)), draw(c, i, b, two) { poly(c, oct(146), null, 10, i); poly(c, oct(129), null, 4, i);
+    at(c, 0, 4, 0, .62, z => { for (let k = 0; k < 7; k++) { const a = PI + (k + .5) / 7 * PI; ln(z, [[Math.cos(a) * 78, -10 + Math.sin(a) * 66], [Math.cos(a) * 124, -10 + Math.sin(a) * 118]], 12, two ? ['#e0a020', '#d8407a', '#1fa890'][k % 3] : i); } sh(z, [[-90, 6, 1], [-84, -44], [-46, -80], [0, -88], [46, -80], [84, -44], [90, 6, 1], [0, -8]], two ? b : '#fff8ea', 13, i); for (const g of [-1, 0, 1]) ln(z, [[g * 36, -20], [g * 34, -52 + Math.abs(g) * 10]], 12, i); });
+    for (const g of [-1, 1]) at(c, g * 84, -72, 0, [g * .8, .8], z => sh(z, [[-34, 14], [0, -4], [26, -26, 1], [16, 2], [34, 10, 1], [4, 20]], i)); txt(c, 'HEADS DOWN', 0, 44, 31, i, { font: 'Bowlby' }); txt(c, 'SWOOPING SEASON', 0, 80, 20, i, { font: 'Elite' }); } },
+  xs: { ink: '#1f7a8a', two: '#ef5f4c', edge: c => c.roundRect(-164, -112, 328, 224, 16), draw(c, i, b, two) { rr(c, -162, -112, 324, 226, 18, null, 10, i); rr(c, -146, -96, 292, 194, 10, null, 4, i);
+    for (const g of [-1, 1]) at(c, g * 34, -30, g * .16, .5, z => { sh(z, [[-40, 110], [-52, 30], [-60, -60], [-20, -124], [40, -112], [60, -40], [44, 40], [40, 108], [0, 130]], two ? '#ffd23f' : null, 14, i); ln(z, [[-50, 26], [-24, -40], [-4, -76], [26, -36], [46, 26]], 17, two ? b : i); }); for (const g of [-1, 1]) for (let k = 0; k < 3; k++) ln(c, [[g * 88, -66 + k * 26], [g * 104, -72 + k * 26], [g * 118, -62 + k * 26], [g * 134, -68 + k * 26]], 5, i); txt(c, 'BONDI', 0, 50, 40, i, { font: 'Bowlby' }); txt(c, 'G’DAY!', 0, 83, 26, i, { font: 'Elite' }); } },
+  // 第五集的三國：冰島的字樣和第五集 MV 護照頁上的印章一樣
+  is: { ink: '#2d5fa8', two: '#c0392b', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i, b, two) { ring(c, 148, 10, i); ring(c, 132, 4, i);
+    at(c, 0, -28, 0, .74, z => { for (const g of [-1, 1]) sh(z, [[g * 44, -10], [g * 100, -40, 1], [g * 54, 16]], two ? '#b9b48c' : '#fff8ea', 8, i); sh(z, [[-52, 0], [-50, -30], [0, -44], [50, -30], [52, 0], [34, 44], [0, 58], [-34, 44]], two ? '#b9b48c' : '#fff8ea', 9, i); sh(z, [[-46, 14], [0, 26], [46, 14], [30, 58], [0, 78], [-30, 58]], '#fff8ea', 7, i); sh(z, [[-58, -22, 1], [-30, -92], [16, -140, 1], [34, -80], [58, -22, 1], [0, -36]], two ? b : i, 8, i); el(z, 18, -142, 13, 13, '#fff8ea', 6, i); for (const g of [-1, 1]) el(z, g * 20, -8, 7, 8, i); el(z, 0, 10, 15, 12, two ? '#d88a6a' : i, 5, i); }); K.star(c, -96, -40, 11, two ? b : i); K.star(c, 96, -40, 11, two ? b : i); txt(c, 'ICELAND', 0, 56, 38, i, { font: 'Bowlby' }); txt(c, '13 TROLLS', 0, 92, 26, i, { font: 'Elite' }); } },
+  ch: { ink: '#c0392b', two: '#d98a4a', edge: c => c.roundRect(-170, -104, 340, 208, 16), draw(c, i, b, two) { rr(c, -168, -104, 336, 210, 18, null, 10, i); rr(c, -152, -88, 304, 178, 10, null, 4, i);
+    for (const g of [-1, 1]) at(c, g * 60, -26, 0, [-g * .5, .5], z => { const P = [[-104, -20], [-98, -70], [-50, -104], [20, -110], [84, -98], [112, -56], [98, -10], [10, 0], [-80, -4]]; sh(z, P, '#fff8ea', 13, i); if (two) clip(z, q => spline(q, P), q => { sh(q, [[-130, -130], [-50, -130], [-36, -70], [-60, 10], [-130, 10]], b); sh(q, [[40, -130], [130, -130], [130, -50], [70, -76]], b); }); sh(z, P, null, 13, i); el(z, 40, -112, 20, 18, '#fff8ea', 11, i); el(z, 76, -60, 9, 10, i); }); K.heart(c, 0, -74, 13, i); txt(c, 'SWITZERLAND', 0, 36, 32, i, { font: 'Bowlby' }); txt(c, 'NEVER JUST ONE', 0, 70, 24, i, { font: 'Elite' }); } },
+  gb: { ink: '#2f7a3a', two: '#e8a820', edge: c => poly2(c, oct(148)), draw(c, i, b, two) { poly(c, oct(146), null, 10, i); poly(c, oct(129), null, 4, i);
+    clip(c, z => poly2(z, oct(126)), z => { sh(z, [[-150, -66, 1], [-60, -34], [40, 4], [150, 22, 1], [150, 40, 1], [-150, 40, 1]], two ? '#8ad06a' : null, 7, i); }); at(c, 34, -56, .3, .92, z => { el(z, 0, 0, 50, 50, two ? '#ffc84a' : '#fff8ea', 9, i); for (const [x, y, r] of [[-18, -14, 9], [16, -20, 6], [18, 14, 10], [-14, 20, 7]]) el(z, x, y, r, r, two ? b : null, 5, i); }); for (let k = 0; k < 3; k++) ln(c, [[-92 + k * 14, -92 + k * 20], [-44 + k * 10, -76 + k * 18]], 6, i); txt(c, 'ENGLAND', 0, 62, 38, i, { font: 'Bowlby' }); txt(c, 'CHEESE FIRST', 0, 96, 23, i, { font: 'Elite' }); } },
+  // 第六集的三國
+  in: { ink: '#c0307a', two: '#e8861c', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i, b, two) { ring(c, 148, 10, i); ring(c, 132, 4, i); at(c, 0, -30, 0, .9, z => { for (const g of [-1, 1]) { ln(z, [[g * 20, -34], [g * 52, -56], [g * 44, -86]], 9, i); sh(z, [[g * 34, -20], [g * 78, -22], [g * 68, 4], [g * 34, 2]], two ? '#ffd8e4' : null, 6, i); } sh(z, [[-38, -30], [0, -44], [38, -30], [32, 24], [0, 50], [-32, 24]], '#fff8ea', 9, i); for (const g of [-1, 1]) ln(z, [[g * 16 - 8, -10], [g * 16, -4], [g * 16 + 8, -10]], 5, i); el(z, 0, 28, 20, 13, two ? '#ffb8c8' : null, 5, i); if (two) for (let k = 0; k < 9; k++) { const a = .3 + k / 8 * (PI - .6); el(z, Math.cos(a) * 56, 22 + Math.sin(a) * 40, 9, 9, k % 2 ? b : '#ffc832', 3, i); } }); txt(c, 'zz', 74, -88, 34, i, { font: 'Bungee' }); txt(c, 'INDIA', 0, 56, 42, i, { font: 'Bowlby' }); txt(c, 'COW GOES FIRST', 0, 92, 20, i, { font: 'Elite' }); } },
+  tr: { ink: '#c0392b', two: '#1f8a9a', edge: c => c.roundRect(-164, -112, 328, 224, 16), draw(c, i, b, two) { rr(c, -162, -112, 324, 226, 18, null, 10, i); rr(c, -146, -96, 292, 194, 10, null, 4, i); at(c, 0, -34, .16, .82, z => { poly(z, [[-30, -4], [30, -4], [0, 66]], two ? '#f0b860' : null, 8, i); ln(z, [[-16, 2], [10, 38]], 4, i); ln(z, [[16, 2], [-10, 38]], 4, i); sh(z, [[-36, 2], [-34, -30], [0, -50], [34, -30], [36, 2], [16, 8], [0, 2], [-16, 9]], two ? '#ffb0c4' : '#fff8ea', 8, i); }); for (const g of [-1, 1]) at(c, g * 92, -36, 0, 1, z => { z.beginPath(); z.arc(0, 0, 30, g > 0 ? -2.2 : -.6, g > 0 ? .9 : 3.7); paint(z, null, 7, two ? b : i); poly(z, g > 0 ? [[6, 34], [30, 18], [28, 42]] : [[-6, 34], [-30, 18], [-28, 42]], two ? b : i); }); txt(c, 'TURKEY', 0, 48, 40, i, { font: 'Bowlby' }); txt(c, 'NOT YET, SIR', 0, 82, 24, i, { font: 'Elite' }); } },
+  nl: { ink: '#b8642a', two: '#2d5fa8', edge: c => poly2(c, oct(148)), draw(c, i, b, two) { poly(c, oct(146), null, 10, i); poly(c, oct(129), null, 4, i); at(c, 0, -34, 0, .92, z => { for (let k = 0; k < 9; k++) { const a = k / 9 * TAU - PI / 2; at(z, Math.cos(a) * 62, Math.sin(a) * 46, 0, 1, q => { rr(q, -10, -13, 20, 22, 5, two && k % 2 ? b : k % 2 ? i : null, 5, i); ln(q, [[-10, 13], [10, 13]], 5, i); }); } sh(z, [[-24, 16, 1], [-24, -6], [24, -6], [24, 16, 1]], two ? '#ffd9a0' : null, 6, i); for (const g of [-1, 0, 1]) ln(z, [[g * 13, -8], [g * 13, -22]], 5, i); }); txt(c, 'NETHERLANDS', 0, 52, 26, i, { font: 'Bowlby' }); txt(c, 'CONGRATS x24', 0, 86, 23, i, { font: 'Elite' }); } },
+  // 第七集的三國
+  mx: { ink: '#c8501a', two: '#2f8a3a', edge: c => c.roundRect(-164, -112, 328, 224, 16), draw(c, i, b, two) { rr(c, -162, -112, 324, 226, 18, null, 10, i); rr(c, -146, -96, 292, 194, 10, null, 4, i); at(c, 0, -26, 0, .56, z => { sh(z, [[-116, 26, 1], [-100, -60], [-50, -92], [0, -76], [50, -96], [102, -58], [116, 26, 1]], two ? '#8ad06a' : '#fff8ea', 13, i); for (const [x, y] of [[-60, -58], [4, -50], [62, -62]]) el(z, x, y, 15, 14, two ? '#e8422a' : i, 0); sh(z, [[-124, 46, 1], [-112, -14], [0, -56], [112, -14], [124, 46, 1]], two ? '#ffc84a' : '#fff8ea', 14, i); for (const x of [-60, 0, 58]) el(z, x, 14 - Math.abs(x) * .1, 7, 6, i); }); for (const g of [-1, 1]) for (let k = 0; k < 3; k++) ln(c, [[g * 88, -66 + k * 24], [g * 104, -72 + k * 24], [g * 118, -62 + k * 24], [g * 134, -68 + k * 24]], 5, two ? b : i); txt(c, 'MEXICO', 0, 48, 40, i, { font: 'Bowlby' }); txt(c, 'READY AHORITA', 0, 82, 23, i, { font: 'Elite' }); } },
+  br: { ink: '#2f7a3a', two: '#e8a81c', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i, b, two) { ring(c, 148, 10, i); ring(c, 132, 4, i); at(c, 2, -30, 0, .92, z => { ln(z, [[-10, -6], [-6, -40], [2, -66]], 32, i); ln(z, [[-10, -6], [-6, -40], [2, -66]], 17, two ? '#ffd84a' : '#fff8ea'); rr(z, -26, -24, 74, 72, 18, two ? '#ffd84a' : '#fff8ea', 8, i); for (let k = 0; k < 3; k++) ln(z, [[14, -6 + k * 18], [44, -6 + k * 18]], 5, i); rr(z, -62, -22, 34, 72, 8, two ? b : i, 7, i); }); for (const g of [-1, 1]) K.star(c, g * 92, -48, 14, two ? b : i); txt(c, 'BRAZIL', 0, 54, 42, i, { font: 'Bowlby' }); txt(c, 'ONLY THIS ONE', 0, 90, 22, i, { font: 'Elite' }); } },
+  ca: { ink: '#c0283a', two: '#2d5fa8', edge: c => poly2(c, oct(148)), draw(c, i, b, two) { poly(c, oct(146), null, 10, i); poly(c, oct(129), null, 4, i); at(c, 0, -34, 0, .5, z => { const o = [[-150, 4], [-120, -46], [-30, -66], [70, -46], [112, -8], [164, -52, 1], [158, 0], [170, 52, 1], [112, 14], [60, 48], [-40, 58], [-122, 40]]; sh(z, o, two ? '#a8c4e8' : '#fff8ea', 15, i); el(z, -84, -14, 13, 14, i); ln(z, [[-44, -46], [-34, 0], [-44, 44]], 11, i); ln(z, [[-152, -4], [-176, -10]], 17, two ? '#ff8a9a' : i); ln(z, [[-150, 14], [-174, 20]], 17, two ? '#ff8a9a' : i); for (const x of [6, 40, 74]) ln(z, [[x, -14], [x + 10, 0], [x, 14]], 8, i); }); K.heart(c, -92, -68, 15, two ? '#ff5a7a' : i); txt(c, 'CANADA', 0, 52, 40, i, { font: 'Bowlby' }); txt(c, 'SORRY, I INSIST', 0, 88, 21, i, { font: 'Elite' }); } },
+  // 第八集：還沒做，只有鎖著時看得到的輪廓
+  eg: { ink: '#c08a1c', edge: c => c.arc(0, 0, 150, 0, TAU), draw(c, i) { ring(c, 148, 10, i); ring(c, 132, 4, i); el(c, 44, -78, 22, 22, null, 7, i); poly(c, [[-92, 22], [-30, -70], [32, 22]], null, 9, i); ln(c, [[-30, -70, 1], [-10, 22, 1]], 5, i); poly(c, [[26, 22], [62, -26], [98, 22]], null, 7, i); txt(c, 'EGYPT', 0, 58, 42, i, { font: 'Bowlby' }); txt(c, 'PURE MAGIC', 0, 94, 24, i, { font: 'Elite' }); } },
 };
 const poly2 = (c, P) => { P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
 const goldFill = c => { const g = c.createLinearGradient(-150, -150, 150, 150); [[0, '#fff3b8'], [.28, '#f2c04a'], [.5, '#ffe9a0'], [.72, '#d99a2a'], [1, '#fff0b0']].forEach(([o, x]) => g.addColorStop(o, x)); return g; };
 
 function paintStamp(c, id, g) { // 原點在中央，大約 ±160
   const A = ART[id], i = g === 3 ? '#6a3210' : A.ink, b = g > 1 ? A.two : A.ink;
-  if (g === 3) { c.save(); c.beginPath(); for (let k = 0; k < 40; k++) { const a = k / 40 * TAU, r = k % 2 ? 158 : 171; c.lineTo(Math.cos(a) * r * (id === 'es' || id === 'dk' ? 1.06 : 1), Math.sin(a) * r); } c.closePath(); c.fillStyle = goldFill(c); c.fill(); c.lineWidth = 5; c.strokeStyle = '#a86a1a'; c.lineJoin = 'round'; c.stroke(); c.restore(); }
+  if (g === 3) { c.save(); c.beginPath(); for (let k = 0; k < 40; k++) { const a = k / 40 * TAU, r = k % 2 ? 158 : 171; c.lineTo(Math.cos(a) * r * (id === 'es' || id === 'dk' || id === 'fi' ? 1.06 : 1), Math.sin(a) * r); } c.closePath(); c.fillStyle = goldFill(c); c.fill(); c.lineWidth = 5; c.strokeStyle = '#a86a1a'; c.lineJoin = 'round'; c.stroke(); c.restore(); }
   c.save(); c.beginPath(); A.edge(c); c.fillStyle = g === 3 ? 'rgba(255,248,220,.5)' : rgba('#fff8ea', g === 2 ? .92 : .62); c.fill(); c.restore();
   A.draw(c, i, b, g > 1);
   // 等級緞帶
-  const y = id === 'dk' ? 147 : 141, w = 196, f = g === 3 ? '#c8323c' : g === 2 ? i : '#fff8ea'; for (const s of [-1, 1]) poly(c, [[s * (w / 2 - 14), y - 12], [s * (w / 2 + 26), y - 8], [s * (w / 2 + 12), y + 9], [s * (w / 2 + 26), y + 26], [s * (w / 2 - 14), y + 24]], g === 1 ? '#fff8ea' : mix(f, '#1b0f2a', .3), 5, i);
+  const y = id === 'dk' || id === 'fi' ? 147 : 141, w = 196, f = g === 3 ? '#c8323c' : g === 2 ? i : '#fff8ea'; for (const s of [-1, 1]) poly(c, [[s * (w / 2 - 14), y - 12], [s * (w / 2 + 26), y - 8], [s * (w / 2 + 12), y + 9], [s * (w / 2 + 26), y + 26], [s * (w / 2 - 14), y + 24]], g === 1 ? '#fff8ea' : mix(f, '#1b0f2a', .3), 5, i);
   rr(c, -w / 2, y - 21, w, 42, 7, f, 5, i); txt(c, GRADE[g], 0, y + 2, 30, g === 1 ? i : g === 3 ? '#ffe9a0' : '#fff8ea', { font: 'Bungee' });
 }
 const cache = {}, R = 190, SC = 1.5;
@@ -820,7 +876,7 @@ MOD['audio.js'] = (module, require) => {
 // 聲音：整首歌用一般的 <audio> 播，音效用程式合成
 // 為什麼歌不走 Web Audio：iPhone 側邊靜音鍵打開時，Web Audio 會整個沒聲音，<audio> 不會。
 // iPhone 只准在點一下之後出聲，所以 unlock() 和第一次 song.start() 一定要在點擊事件裡呼叫。
-const { EP2_URL, TRUCK_URLS } = require('./config.js');
+const { EP2_URL, EP3_URL, EP4_URL, EP5_URL, EP6_URL, EP7_URL, TRUCK_URLS } = require('./config.js');
 const AC = window.AudioContext || window.webkitAudioContext;
 let ac = null, master, noiseBuf, level = 2; // 音量三段：0 關、1 小聲、2 大聲
 const FX = [0, .3, 1]; // 音效在三段各放多大（歌的小聲版是 -12 dB，差不多一樣多）
@@ -838,10 +894,10 @@ function unlock() {
 const now = () => ac ? ac.currentTime : 0;
 
 // ---------- 整首歌 ----------
-// 兩首歌共用同一個 <audio>（iPhone 只認被點過的那一個）。第 0 首是第一集，跟著頁面來；第 1 首是第二集，翻到第二頁才去拿；第 2、3 首是垃圾車音樂，到台灣那一關才去拿
+// 兩首歌共用同一個 <audio>（iPhone 只認被點過的那一個）。第 0 首是第一集，跟著頁面來；第 1 首是第二集，翻到第二頁才去拿；第 2、3 首是垃圾車音樂，到台灣那一關才去拿；第 4 到 8 首是第三到第七集，翻到那一頁才去拿
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 const el = new Audio(); el.preload = 'auto'; el.loop = true; el.setAttribute('playsinline', '');
-const TITLE = ['Passport Blunders I: Cinnamon Birthday', 'Passport Blunders II: Monkey Business', 'A Maiden’s Prayer (garbage truck)', 'Für Elise (garbage truck)'], disc = (off = 0) => ({ off, mp3: null, urls: [] }), discs = [disc(), disc(29), disc(), disc()], URLS = ['', EP2_URL, ...TRUCK_URLS]; // off：檔案從歌的第幾秒開始（第二集只放遊戲用得到的那一段）
+const TITLE = ['Passport Blunders I: Cinnamon Birthday', 'Passport Blunders II: Monkey Business', 'A Maiden’s Prayer (garbage truck)', 'Für Elise (garbage truck)', 'Passport Blunders III: Human Popsicle', 'Passport Blunders IV: Vegemite Mistake', 'Passport Blunders V: Runaway Cheese', 'Passport Blunders VI: Holy Cow!', 'Passport Blunders VII: Taco ’Bout Trouble!'], disc = (off = 0) => ({ off, mp3: null, urls: [] }), discs = [disc(), disc(29), disc(), disc(), disc(12), disc(31), disc(27.5), disc(57), disc(47.2)], URLS = ['', EP2_URL, ...TRUCK_URLS, EP3_URL, EP4_URL, EP5_URL, EP6_URL, EP7_URL]; // off：檔案從歌的第幾秒開始（第二到第七集只放遊戲用得到的那一段）
 let D = discs[0], src = '', stopped = false, want = null, rate = 1, choking = false, ramp = 0, hush = false, onBlocked = () => { };
 // 小聲版的歌：iPhone 不准網頁調 <audio> 的音量，所以把 mp3 每一段的音量數字直接改小，音質不變，也不用多放一個檔案
 function softer(a, steps = 8) { // 一格 1.5 dB，8 格 = -12 dB
@@ -944,6 +1000,45 @@ const sfx = {
   crash: (n = 1) => { hiss(5200, 2400, .12, .5, { q: .5 }); hiss(1400, 500, .1, .4); for (let i = 0; i < 3 + n; i++) { const f = 1900 + Math.random() * 2600; tone('triangle', f, f * .92, .1 + Math.random() * .14, .07, { at: .02 + Math.random() * .12 }); } },
   thunk: () => { tone('sine', 170, 60, .2, .5); hiss(900, 300, .1, .5); for (const f of [410, 1033]) tone('triangle', f, f * .97, .3, .1); },
   glass: () => { for (let i = 0; i < 9; i++) { const f = 3000 + Math.random() * 4200; tone('sine', f, f * .97, .25 + Math.random() * .3, .06, { at: Math.random() * .22 }); } hiss(7000, 5000, .2, .35, { q: .4 }); },
+  // 第三集三關
+  whish: () => hiss(700, 3000, .2, .26, { q: 1.2, a: .1 }),
+  whack: k => { hiss(3400, 900, .1, .85, { q: .5 }); hiss(1500, 2600, .16, .2, { at: .03 }); tone('sine', 230, 80, .13, .4); if (k) tone('triangle', 1175, 1175, .18, .1, { at: .02 }); },
+  ow: () => { tone('sawtooth', 520, 260, .22, .1); hiss(900, 400, .14, .35); },
+  splash: () => { hiss(300, 1800, .25, .8, { q: .4, type: 'lowpass' }); hiss(2600, 700, .9, .5, { q: .5, at: .08 }); for (let i = 0; i < 6; i++) tone('sine', 500 + Math.random() * 700, 1300, .07, .07, { at: .25 + i * .08 }); },
+  grip: n => { tone('triangle', 330 * 2 ** ((n % 12) / 12), 340 * 2 ** ((n % 12) / 12), .1, .24); hiss(2400, 1400, .05, .28); },
+  brr: () => { for (let i = 0; i < 6; i++) { tone('square', 150, 120, .045, .1, { at: i * .07 }); hiss(3000, 2600, .03, .18, { at: i * .07 }); } },
+  freeze: () => { for (let i = 0; i < 10; i++) tone('sine', 2200 + i * 260, 2300 + i * 260, .3, .05, { at: i * .045 }); hiss(6000, 3000, .6, .3, { q: 2 }); },
+  boing: k => { tone('triangle', 240 + k * 60, 520 + k * 60, .12, .16); tone('sine', 520 + k * 60, 300, .12, .1, { at: .08 }); },
+  gasp: () => { hiss(600, 2400, .34, .4, { q: 1.4, a: .22 }); tone('square', 1760, 90, .3, .07, { at: .3 }); },
+  coo: () => { for (let i = 0; i < 2; i++) tone('sine', 420, 340, .16, .12, { at: i * .17, a: .04 }); },
+  // 第四、五集六關
+  spin: k => tone('triangle', 300 + k * 400, 420 + k * 400, .05, .05),
+  caw: () => { for (let i = 0; i < 2; i++) { tone('sawtooth', 1250, 620, .13, .06, { at: i * .15 }); tone('square', 900, 1500, .07, .04, { at: i * .15 + .05 }); } },
+  peck: () => { for (let i = 0; i < 3; i++) { tone('square', 620, 240, .05, .14, { at: i * .08 }); hiss(2600, 900, .05, .4, { at: i * .08 }); } },
+  creak: () => { tone('sawtooth', 130, 210, .34, .05, { a: .08 }); tone('sawtooth', 210, 150, .24, .04, { at: .3, a: .04 }); },
+  sniff: () => { for (let i = 0; i < 2; i++) hiss(900, 2200, .14, .3, { q: 2, at: i * .2, a: .08 }); },
+  boop: () => { tone('sine', 520, 1040, .1, .3); tone('triangle', 260, 520, .1, .2); },
+  wheek: () => { tone('sine', 900, 2100, .16, .12, { a: .03 }); tone('sine', 1000, 2300, .18, .12, { at: .2, a: .03 }); },
+  siren: () => { for (let i = 0; i < 4; i++) tone('square', i % 2 ? 740 : 990, i % 2 ? 740 : 990, .16, .06, { at: i * .17 }); },
+  // 第六、七集六關
+  moo: () => { tone('sawtooth', 150, 118, .9, .13, { a: .12 }); tone('triangle', 152, 116, .95, .3, { a: .12 }); hiss(420, 260, .8, .16, { q: 1.5, a: .2 }); },
+  rick: () => { for (let i = 0; i < 9; i++) tone('square', 95 + i * 9, 80 + i * 9, .05, .09, { at: i * .055 }); tone('square', 880, 880, .08, .06, { at: .06 }); tone('square', 880, 880, .1, .06, { at: .18 }); },
+  roll: n => { hiss(500, 300, .07, .22, { q: .8 }); tone('triangle', 200 + (n % 6) * 24, 190 + (n % 6) * 24, .05, .1); },
+  bell: (n = 1) => { for (let i = 0; i < n; i++) for (const f of [1568, 2349, 3136]) tone('sine', f, f * .995, .5 - i * .05, .07, { at: i * .11 }); },
+  twirl: k => { hiss(900 + k * 300, 2400 + k * 300, .14, .24, { q: 1.4, a: .04 }); },
+  lick: () => { tone('sine', 320, 900, .16, .2); hiss(1800, 900, .12, .2, { at: .04 }); },
+  shakes: () => { for (let i = 0; i < 3; i++) { tone('sine', 210, 150, .07, .22, { at: i * .09 }); hiss(1200, 700, .05, .2, { at: i * .09 }); } tone('triangle', 660, 660, .12, .12, { at: .24 }); tone('triangle', 880, 880, .18, .12, { at: .33 }); },
+  sip: () => { for (let i = 0; i < 3; i++) hiss(1600, 2600, .09, .16, { q: 3, at: i * .12, a: .04 }); },
+  brass: (d = 1) => { const f = d > 0 ? [523.25, 659.26, 783.99] : [587.33, 698.46, 880]; for (const q of f) { tone('sawtooth', q * .96, q, .55, .06, { a: .03 }); tone('square', q, q * 1.01, .5, .022, { a: .04, at: .03 }); } hiss(900, 3200, .6, .28, { q: .7, a: .1 }); },
+  plop: q => { hiss(900, 300, .08, .4, { q: .7 }); tone('sine', 260 + q * 240, 160 + q * 200, .11, .3); if (q > .7) tone('triangle', 1175, 1175, .16, .09, { at: .03 }); },
+  crunch: () => { for (let i = 0; i < 5; i++) hiss(3200 - i * 300, 1500, .045, .5, { q: .6, at: i * .04 }); },
+  fold: () => { hiss(1500, 600, .05, .28, { q: 1 }); tone('sine', 420, 260, .06, .18); },
+  unfold: () => { hiss(700, 1700, .05, .24, { q: 1 }); tone('sine', 280, 480, .06, .18); },
+  cricket: () => { for (let k = 0; k < 3; k++) for (let i = 0; i < 3; i++) tone('sine', 4200, 4300, .035, .05, { at: k * .28 + i * .05 }); },
+  coin: k => { const f = [2093, 1760, 1480][k] || 1568; tone('triangle', f, f, .22, .12); tone('sine', f * 1.5, f * 1.5, .26, .08, { at: .03 }); hiss(6000, 4000, .04, .14); },
+  note: () => { hiss(2600, 1400, .1, .3, { q: .6 }); hiss(1800, 3000, .07, .2, { at: .06 }); },
+  kaching: () => { hiss(4000, 2000, .06, .4); for (const [i, f] of [1319, 1760, 2637].entries()) tone('triangle', f, f, .3, .12, { at: .05 + i * .05 }); tone('sine', 120, 70, .16, .3, { at: .02 }); },
+  smooch: () => { hiss(2400, 700, .1, .3, { q: 3 }); tone('sine', 700, 1500, .09, .26, { at: .05 }); tone('sine', 1500, 500, .07, .18, { at: .15 }); },
   stamp: () => { tone('sine', 150, 45, .18, .6); hiss(900, 200, .1, .5); },
 };
 module.exports = {
@@ -958,7 +1053,7 @@ module.exports = {
 MOD['scores.js'] = (module, require) => {
 // 排名：手機上的個人紀錄（一定有）＋世界榜（config.js 填了 BOARD_URL 才有）。每一關一個榜，all 是總積分：每一關最好的一局加起來
 // 只記四個英文字母、國家、分數和一組隨機代碼，不問也不存任何個人資料
-const { BOARD_URL, SAMPLE } = require('./config.js'), GAMES = ['es', 'jp', 'dk', 'gr', 'it', 'th', 'tw', 'de'];
+const { BOARD_URL, SAMPLE } = require('./config.js'), GAMES = ['es', 'jp', 'dk', 'gr', 'it', 'th', 'tw', 'de', 'fi', 'bg', 'ar', 'au', 'xm', 'xs', 'is', 'ch', 'gb', 'in', 'tr', 'nl', 'mx', 'br', 'ca'];
 const store = { get(k) { try { return localStorage.getItem('pb-' + k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('pb-' + k) : localStorage.setItem('pb-' + k, v); } catch (e) { } } };
 const json = (k, d) => { try { return JSON.parse(store.get(k)) || d; } catch (e) { return d; } }, obj = k => { const o = json(k, {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; };
 const code = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join(''); };
@@ -998,9 +1093,9 @@ async function load(g) { if (!world) return; if (Date.now() - (at[g] || 0) < 200
 async function send(g, n, land, wish) { const p = store.get('pid') || code(12); store.set('pid', p); name = n; store.set('tag', n); store.set('go', JSON.stringify({ n, c: land || '', w: wish || 0 })); return flush(g); }
 function flush(g = 'all') { if (sending) return sending; return sending = (async () => {
   if (!SAMPLE && BOARD_URL && store.get('pend')) { try { const j = await call('es', json('pend', null)); if (j.err !== 'busy') store.set('pend', null); } catch (e) { } } // 舊版還沒送出去的那一筆
-  const go = obj('go'), games = Object.keys(ready).filter(g => GAMES.includes(g)); if (!go.n || !games.length || !world) return null; const body = { v: 5, p: store.get('pid') || code(12), n: go.n, c: go.c, w: go.w, g, a: games.map(k => ({ g: k, id: ready[k].id, r: ready[k].r, m: ready[k].m })) }, was = games.map(k => ready[k]);
+  const go = obj('go'), games = Object.keys(ready).filter(g => GAMES.includes(g)); if (!go.n || !games.length || !world) return null; const body = { v: 8, p: store.get('pid') || code(12), n: go.n, c: go.c, w: go.w, g, a: games.map(k => ({ g: k, id: ready[k].id, r: ready[k].r, m: ready[k].m })) }, was = games.map(k => ready[k]);
   for (let i = 0; i < 3; i++) { if (i) await wait(i * 1500 + Math.random() * 2500); // 錯開，免得大家同時重試
-    let j; try { j = await call(g, body); } catch (e) { continue; } if (j.err === 'busy') continue; if (!j.ok) { if (j.err === 'name') store.set('go', null); return j; } if (j.v < 5) throw Error('old');
+    let j; try { j = await call(g, body); } catch (e) { continue; } if (j.err === 'busy') continue; if (!j.ok) { if (j.err === 'name') store.set('go', null); return j; } if (j.v < 8) throw Error('old');
     games.forEach((k, n) => { const x = was[n], o = sent[k] || {}, now = month(); sent[k] = { m: now, s: Math.max(o.m === now ? int(o.s) : 0, x.m === now ? x.s : 0), a: Math.max(int(o.a), x.s) }; if (ready[k] === x) delete ready[k]; }); if (!SAMPLE) { store.set('sent', JSON.stringify(sent)); store.set('ready', JSON.stringify(ready)); } store.set('go', null);
     for (const k in at) at[k] = 0; setBoard(g, j); return j; }
   throw Error('later');
@@ -1125,19 +1220,52 @@ const LIST = [
     how: 'Ice cream? No, the garbage truck! Swipe to change lanes and catch it.', unit: n => n === 1 ? 'clean move' : 'clean moves', marks: [0, 20, 24], of: 24, metric: r => r.n, pause: ['The truck is playing it again.', 'Keep running'] },
   { id: 'de', ep: 2, hash: 'plates', land: 'GERMANY', city: 'GERMANY', name: 'Smash the Plates', lines: ['SMASH THE', 'PLATES'], file: 'germany-plates.js', go: 'Smash!', next: 'Next stop: Germany', slate: ['GERMANY', 'buddy’s big night', '#8a4a1c'],
     how: 'It’s Polterabend! Slice every plate, mug and sink. But NO GLASS, BRO!', unit: n => n === 1 ? 'thing smashed' : 'things smashed', marks: [0, 40, 48], of: 50, metric: r => r.n, pause: ['Everybody holds their plates.', 'Keep smashing'] },
+  // 第三頁：第三集
+  { id: 'fi', ep: 3, hash: 'sauna', land: 'FINLAND', city: 'FINLAND', name: 'Sauna to Ice', lines: ['SAUNA', 'TO ICE'], file: 'finland-sauna.js', go: 'Lose the suit', next: 'Next stop: Finland', slate: ['FINLAND', '+100 / -10', '#1f7a8a'],
+    how: 'Get whacked, get hot, then climb out of the ice before you turn into a popsicle!', unit: n => n === 1 ? 'cool move' : 'cool moves', marks: [0, 24, 29], of: 30, metric: r => r.n, pause: ['The Finns are holding their branches.', 'Back to the heat'] },
+  { id: 'bg', ep: 3, hash: 'nod', land: 'BULGARIA', city: 'BULGARIA', name: 'Nod Means No', lines: ['NOD', 'MEANS NO'], file: 'bulgaria-nod.js', go: 'Take a seat', next: 'Next stop: Bulgaria', slate: ['BULGARIA', 'nod with care', '#2f7a3a'],
+    how: 'Here, a nod means NO! Drag his head side to side for yes, up and down for no.', unit: n => n === 1 ? 'clear answer' : 'clear answers', marks: [0, 24, 29], of: 30, metric: r => r.n, pause: ['The waiter is thinking about your answer.', 'Keep shaking'] },
+  { id: 'ar', ep: 3, hash: 'mate', land: 'ARGENTINA', city: 'ARGENTINA', name: 'Do Not Stir', lines: ['DO NOT', 'STIR'], file: 'argentina-mate.js', go: 'Sit down', next: 'Next stop: Argentina', slate: ['ARGENTINA', 'sip, do not stir', '#2d5fa8'],
+    how: 'Hold to sip and keep the straw still. Say “Gracias” only when you are full!', unit: n => n === 1 ? 'steady sip' : 'steady sips', marks: [0, 20, 24], of: 25, metric: r => r.n, pause: ['The mate is going around without you.', 'Back to the circle'] },
+  // 第四頁：第四集的澳洲，從早餐玩到海灘。同一個國家三關，所以 flag 另外寫
+  { id: 'au', ep: 4, flag: 'AU', hash: 'toast', land: 'BREKKIE', city: 'SYDNEY', name: 'Just a Scrape', lines: ['JUST A', 'SCRAPE'], file: 'australia-toast.js', go: 'Butter up', next: 'Next stop: Australia', slate: ['AUSTRALIA', 'breakfast first', '#b8642a'],
+    how: 'Heap on the butter, slowly. Then the black stuff: just a quick, tiny scrape!', unit: n => n === 1 ? 'perfect scrape' : 'perfect scrapes', marks: [0, 5, 7], of: 8, metric: r => r.n, pause: ['The seagull is watching your toast.', 'Keep spreading'] },
+  { id: 'xm', ep: 4, flag: 'AU', hash: 'magpie', land: 'ARVO', city: 'SYDNEY', name: 'Swooping Season', lines: ['SWOOPING', 'SEASON'], file: 'australia-magpie.js', go: 'Helmet on', next: 'Next: the ride home', slate: ['AUSTRALIA', 'watch the sky', '#2d5fa8'],
+    how: 'Magpies dive from the sky! Turn the spiky helmet so the cable ties face them.', unit: n => n === 1 ? 'clean block' : 'clean blocks', marks: [0, 18, 23], of: 24, metric: r => r.n, pause: ['The magpie is circling. Politely.', 'Keep riding'] },
+  { id: 'xs', ep: 4, flag: 'AU', hash: 'thongs', land: 'BONDI', city: 'BONDI', name: 'Grab Your Thongs', lines: ['GRAB YOUR', 'THONGS'], file: 'australia-slang.js', go: 'No worries', next: 'Next stop: the beach', slate: ['BONDI', 'words get chopped', '#1f7a8a'],
+    how: 'Tilly chops every word. Grab the thing she really means, fast!', unit: n => n === 1 ? 'quick answer' : 'quick answers', marks: [0, 19, 23], of: 24, metric: r => r.n, pause: ['Tilly went for a quick surf.', 'Back to the towel'] },
+  // 第五頁：第五集
+  { id: 'is', ep: 5, hash: 'trolls', land: 'ICELAND', city: 'ICELAND', name: 'Thirteen Trolls', lines: ['THIRTEEN', 'TROLLS'], file: 'iceland-trolls.js', go: 'Read in bed', next: 'Next stop: Iceland', slate: ['ICELAND', 'bring a book', '#2d5fa8'],
+    how: 'Tap the nose. Hold the door. Swipe the spoon thief. Now finish your book!', unit: n => n === 1 ? 'quick goodbye' : 'quick goodbyes', marks: [0, 21, 25], of: 26, metric: r => r.n, pause: ['Thirteen trolls hold very still.', 'Back to bed'] },
+  { id: 'ch', ep: 5, hash: 'pigs', land: 'SWITZERLAND', city: 'SWITZERLAND', name: 'Never Just One', lines: ['NEVER', 'JUST ONE'], file: 'swiss-pigs.js', go: 'Buy two', next: 'Next stop: Switzerland', slate: ['SWITZERLAND', 'pigs come in pairs', '#c0392b'],
+    how: 'A lonely guinea pig is against the law! Draw a line between each matching pair.', unit: n => n === 1 ? 'happy pair' : 'happy pairs', marks: [0, 19, 23], of: 24, metric: r => r.n, pause: ['The pigs are holding hands.', 'Keep matching'] },
+  { id: 'gb', ep: 5, hash: 'cheese', land: 'ENGLAND', city: 'ENGLAND', name: 'Runaway Cheese', lines: ['RUNAWAY', 'CHEESE'], file: 'england-cheese.js', go: 'Roll!', next: 'Next stop: England', slate: ['ENGLAND', 'mind the hill', '#2f7a3a'],
+    how: 'Tumble after the cheese! Tap the moment your feet touch the ground.', unit: n => n === 1 ? 'good landing' : 'good landings', marks: [0, 19, 23], of: 24, metric: r => r.n, pause: ['The cheese is waiting for nobody.', 'Keep tumbling'] },
+  // 第六頁：第六集
+  { id: 'in', ep: 6, hash: 'cow', land: 'INDIA', city: 'INDIA', name: 'Holy Cow Jam', lines: ['HOLY COW', 'JAM'], file: 'india-cow.js', go: 'Hop in', next: 'Next stop: India', slate: ['INDIA', 'the cow goes first', '#c0307a'],
+    how: 'A sacred cow naps in the road! Slide the taxis out of the way. Never bump her.', unit: n => n === 1 ? 'smooth getaway' : 'smooth getaways', marks: [0, 5, 7], of: 8, metric: r => r.n, pause: ['The cow is still asleep. Shhh.', 'Back to the jam'] },
+  { id: 'tr', ep: 6, hash: 'icecream', land: 'TURKEY', city: 'TURKEY', name: 'Catch the Cone', lines: ['CATCH', 'THE CONE'], file: 'turkey-cone.js', go: 'One scoop, please', next: 'Next stop: Turkey', slate: ['TURKEY', 'one scoop, please', '#c0392b'],
+    how: 'Follow the cone with the ice cream. Grab it only when it is really yours!', unit: n => n === 1 ? 'quick grab' : 'quick grabs', marks: [0, 9, 11], of: 12, metric: r => r.n, pause: ['The ice cream man holds his pose.', 'Eyes on the cone'] },
+  { id: 'nl', ep: 6, hash: 'congrats', land: 'NETHERLANDS', city: 'NETHERLANDS', name: 'Circle Birthday', lines: ['CIRCLE', 'BIRTHDAY'], file: 'dutch-circle.js', go: 'Congratulate', next: 'Next: the Netherlands', slate: ['NETHERLANDS', 'take a seat', '#b8642a'],
+    how: 'Shake every hand exactly once! Guests swap chairs, so remember who is done.', unit: n => n === 1 ? 'warm handshake' : 'warm handshakes', marks: [0, 19, 23], of: 24, metric: r => r.n, pause: ['The whole circle sips its coffee.', 'Back to the circle'] },
+  // 第七頁：第七集
+  { id: 'mx', ep: 7, hash: 'taco', land: 'MEXICO', city: 'MEXICO', name: 'Taco in the Wind', lines: ['TACO IN', 'THE WIND'], file: 'mexico-taco.js', go: 'Order one', next: 'Next stop: Mexico', slate: ['MEXICO', 'ready ahorita', '#d8641a'],
+    how: 'Tap to drop each filling into the taco. Mind the trumpet, it blows them away!', unit: n => n === 1 ? 'perfect drop' : 'perfect drops', marks: [0, 18, 22], of: 24, metric: r => r.n, pause: ['The band takes a deep breath.', 'Keep stacking'] },
+  { id: 'br', ep: 7, hash: 'thumbsup', land: 'BRAZIL', city: 'BRAZIL', name: 'Thumbs Up, Please', lines: ['THUMBS UP', 'PLEASE'], file: 'brazil-thumb.js', go: 'Say thanks', next: 'Next stop: Brazil', slate: ['BRAZIL', 'mind your fingers', '#2f7a3a'],
+    how: 'Oops, wrong hand sign! Tap the fingers to fold them until only the thumb is up.', unit: n => n === 1 ? 'quick fix' : 'quick fixes', marks: [0, 19, 23], of: 24, metric: r => r.n, pause: ['The whole café holds its breath.', 'Fix that hand'] },
+  { id: 'ca', ep: 7, hash: 'payforward', land: 'CANADA', city: 'CANADA', name: 'Pay It Forward', lines: ['PAY IT', 'FORWARD'], file: 'canada-pay.js', go: 'My treat!', next: 'Next stop: Canada', slate: ['CANADA', 'sorry, I insist', '#c0283a'],
+    how: 'Pay for the car behind you! Tap coins and notes to make the exact total.', unit: n => n === 1 ? 'exact total' : 'exact totals', marks: [0, 9, 11], of: 12, metric: r => r.n, pause: ['Everyone in line says sorry.', 'Back to the window'] },
 ];
 for (const a of LIST) a.ep = a.ep || 1; // 第幾集，也就是護照的第幾頁
-// 護照第三頁：第三集的國家，還沒做，先鎖著。line = 鎖上的理由，joke = 點了他會喊什麼
+// 護照第八頁：第八集的埃及，還沒做，先鎖著。line = 鎖上的理由，joke = 點了他會喊什麼
 const SOON = [
-  { id: 'fi', land: 'FINLAND', name: 'Sauna to Ice', line: 'Still in the sauna', joke: 'LOSE THE SUIT?!' },
-  { id: 'bg', land: 'BULGARIA', name: 'Nod Means No', line: 'He nodded. That’s a no', joke: 'WAIT, WAS THAT A YES?' },
-  { id: 'ar', land: 'ARGENTINA', name: 'Do Not Stir', line: 'Wait for your turn', joke: 'DON’T TOUCH THE STRAW!' },
+  { id: 'eg', land: 'EGYPT', name: 'Egypt', line: 'Still packing sunscreen', joke: 'MY VACATION! ALMOST!' },
 ];
-const PAGES = [LIST.filter(a => a.ep === 1), LIST.filter(a => a.ep === 2), SOON]; // 每一頁有哪些國家；最後一頁是鎖著的預告
+const PAGES = [...[1, 2, 3, 4, 5, 6, 7].map(n => LIST.filter(a => a.ep === n)), SOON], DISC = [0, 1, 4, 5, 6, 7, 8]; // DISC：每一頁放 audio.js 裡的第幾首歌。每一頁有哪些國家；最後一頁是鎖著的預告
 const BY = {}; for (const a of LIST) BY[a.id] = a;
 // 0 沒過關、1 TOURIST、2 LOCAL、3 LEGEND。有過關才算等級
 const grade = (a, r) => { const n = a.metric(r), win = a.id === 'es' ? n >= a.marks[0] : r.win; return !win ? 0 : n >= a.marks[2] ? 3 : n >= a.marks[1] ? 2 : 1; };
-module.exports = { LIST, SOON, PAGES, BY, grade };
+module.exports = { LIST, SOON, PAGES, DISC, BY, grade };
 };
 // ===== album.js =====
 MOD['album.js'] = (module, require) => {
@@ -1213,7 +1341,7 @@ const num = n => n.toLocaleString('en-US'), points = (c, n, y) => txt(c, num(n),
 
 // ---------- 結果卡：上半是畫面，下半是護照頁 ----------
 const fit = (c, s, x, y, size, max, col, font, o = {}) => { c.font = `${size}px ${font}`; const w = c.measureText(s).width; txt(c, s, x, y, w > max ? size * max / w : size, col, { font, ...o }); };
-const COL = { es: '#7a2f8a', jp: '#2d5fa8', dk: '#8a4a1c', gr: '#1f7a8a', it: '#c0392b', th: '#2f7a3a', tw: '#2d5fa8', de: '#8a4a1c' }, LOW = { jp: 'finish the bowl', it: 'stay dry', th: 'get it all back', tw: 'catch the truck', de: 'stay lucky' }; // LOW：最低一級怎麼拿
+const COL = { es: '#7a2f8a', jp: '#2d5fa8', dk: '#8a4a1c', gr: '#1f7a8a', it: '#c0392b', th: '#2f7a3a', tw: '#2d5fa8', de: '#8a4a1c', fi: '#1f7a8a', bg: '#2f7a3a', ar: '#2d5fa8', au: '#b8642a', xm: '#2d5fa8', xs: '#1f7a8a', is: '#2d5fa8', ch: '#c0392b', gb: '#2f7a3a', in: '#c0307a', tr: '#c0392b', nl: '#b8642a', mx: '#d8641a', br: '#2f7a3a', ca: '#c0283a' }, LOW = { jp: 'finish the bowl', it: 'stay dry', th: 'get it all back', tw: 'catch the truck', de: 'stay lucky', fi: 'thaw out', bg: 'get your meal', ar: 'say gracias', au: 'eat eight toasts', xm: 'get home', xs: 'keep up', is: 'finish the book', ch: 'stay legal', gb: 'reach the cheese', in: 'get out', tr: 'get your cone', nl: 'greet them all', mx: 'fill five tacos', br: 'stay polite', ca: 'kiss the cod' }; // LOW：最低一級怎麼拿
 function card(c, A, r, v, scene) {
   Q.page(c, 0, 0, 1080, 1350); c.save(); c.beginPath(); c.rect(0, 0, 1080, 560); c.clip(); scene(c); c.restore(); rect(c, 0, 556, 1080, 9, INK);
   fit(c, v.head, 540, 624, 86, 980, r.win ? COL[A.id] : '#c0392b', 'Bowlby'); fit(c, v.line, 540, 694, 42, 1000, INK, 'Elite');
@@ -1463,28 +1591,29 @@ module.exports = { create, TUNE };
 };
 // ===== home.js =====
 MOD['home.js'] = (module, require) => {
-// 首頁：護照。第一頁是第一集的五國，第二頁是第二集的三國，第三頁是第三集的預告（還沒做，先鎖著），下面的書籤翻頁
+// 首頁：護照。第一頁是第一集的五國，第二頁是第二集的三國，第三到第五頁是第三到第五集，第六、七頁是第六、七集，第八頁是第八集的預告（還沒做，先鎖著），下面的書籤翻頁
 const L = require('./art/lib.js'), K = require('./art/char.js'), Q = require('./art/props.js'), ST = require('./art/stage.js'), M = require('./art/stamps.js'), X = require('./levels/kit.js'), album = require('./album.js'), scores = require('./scores.js'), { LIST, SOON, PAGES } = require('./atlas.js');
 const { INK, TAU, PI, clamp, lerp, eo, eio, back, noise, h1, rr, rect, el, ln, sh, poly, at, txt, bob } = L;
 const PW = 1010, ROW = 322, STRIP = 126, HEAD = 74, PH = HEAD + ROW * 2 + STRIP; // 護照內頁的寬高
-const cell = (p, i) => p ? [i < 2 ? i * PW / 2 : PW / 4, HEAD + (i > 1 ? ROW : 0), PW / 2, ROW] : i < 2 ? [i * PW / 2, HEAD, PW / 2, ROW] : [(i - 2) * PW / 3, HEAD + ROW, PW / 3, ROW];
-const LAST = PAGES.length - 1, EP = ['EPISODE I', 'EPISODE II', 'EPISODE III'], SONG = ['CINNAMON BIRTHDAY', 'MONKEY BUSINESS', 'HUMAN POPSICLE'], TY = HEAD + ROW * 2 + 4, TH = STRIP - 20; // 下面翻頁的書籤：往回的在左、往後的在右；中間那頁兩個都有
+const cell = (p, i) => PAGES[p].length === 1 ? [PW / 4, HEAD + ROW / 2, PW / 2, ROW] : p ? [i < 2 ? i * PW / 2 : PW / 4, HEAD + (i > 1 ? ROW : 0), PW / 2, ROW] : i < 2 ? [i * PW / 2, HEAD, PW / 2, ROW] : [(i - 2) * PW / 3, HEAD + ROW, PW / 3, ROW];
+const LAST = PAGES.length - 1, EP = ['EPISODE I', 'EPISODE II', 'EPISODE III', 'EPISODE IV', 'EPISODE V', 'EPISODE VI', 'EPISODE VII', 'EPISODE VIII'], SONG = ['CINNAMON BIRTHDAY', 'MONKEY BUSINESS', 'HUMAN POPSICLE', 'VEGEMITE MISTAKE', 'RUNAWAY CHEESE', 'HOLY COW!', 'TACO ’BOUT TROUBLE!'], TY = HEAD + ROW * 2 + 4, TH = STRIP - 20; // 下面翻頁的書籤：往回的在左、往後的在右；中間的頁兩個都有
+const DEX = p => p === LAST ? null : p ? [PW / 2 - 228, TY - 6, 456, 130] : [24, TY - 6, 520, 130]; // 「第幾頁」的小按鈕：打開目錄
 const TABS = p => [p ? [14, TY, p === LAST ? 420 : 250, TH] : null, p < LAST ? [p ? PW - 264 : PW - 434, TY, p ? 250 : 420, TH] : null];
 
 const lock = (c, x, y, s) => at(c, x, y, 0, s, m => { rr(m, -17, -34, 34, 40, 17, null, 9); rr(m, -26, -8, 52, 42, 8, '#c8a050', 6); el(m, 0, 10, 6, 6, INK); });
-// 一頁蓋滿的獎勵章：第一頁 FLIGHT 404 BOARDED，第二頁 CULTURE SURVIVED（副歌的「the culture hits hard」）
-const BONUS = [[['FLIGHT', -24, 26, 'Bowlby'], ['404', 8, 44, 'Bowlby'], ['BOARDED', 40, 21, 'Elite']], [['CULTURE', -28, 24, 'Bowlby'], ['HIT', 4, 46, 'Bowlby'], ['SURVIVED', 38, 20, 'Elite']]];
+// 一頁蓋滿的獎勵章：第一頁 FLIGHT 404 BOARDED，第二頁 CULTURE SURVIVED（副歌的「the culture hits hard」），第三頁 FROZEN STIFF，第四頁 NO WORRIES，第五頁 OUT OF JAIL（副歌的 no worries card 和 get out of jail card），第六頁 HOLY COW，第七頁 EXTRA SPICY
+const BONUS = [[['FLIGHT', -24, 26, 'Bowlby'], ['404', 8, 44, 'Bowlby'], ['BOARDED', 40, 21, 'Elite']], [['CULTURE', -28, 24, 'Bowlby'], ['HIT', 4, 46, 'Bowlby'], ['SURVIVED', 38, 20, 'Elite']], [['FROZEN', -30, 23, 'Bowlby'], ['STIFF', 4, 38, 'Bowlby'], ['STILL ALIVE', 38, 17, 'Elite']], [['NO', -32, 24, 'Bowlby'], ['WORRIES', 2, 26, 'Bowlby'], ['CARD HOLDER', 36, 17, 'Elite']], [['OUT OF', -32, 22, 'Bowlby'], ['JAIL', 4, 40, 'Bowlby'], ['ONE USE ONLY', 38, 16, 'Elite']], [['HOLY', -30, 32, 'Bowlby'], ['COW', 6, 44, 'Bowlby'], ['STILL ASLEEP', 38, 16, 'Elite']], [['EXTRA', -32, 26, 'Bowlby'], ['SPICY', 2, 34, 'Bowlby'], ['AND POLITE', 36, 18, 'Elite']]];
 function sheet(c, t, p, o) { // 一頁
   Q.page(c, 0, 0, PW, PH); rect(c, 0, 0, 60, PH, L.lg(c, 0, 0, 60, 0, [0, 'rgba(90,40,40,.42)'], [1, 'rgba(90,40,40,0)']));
-  const N = PAGES[p].length, shut = p === LAST; if (!shut) { X.fit(c, SONG[p], 34, 42, 38, PW - 200, '#7a2238', 'Bowlby', { align: 'left' }); txt(c, `${album.on(p)}/${N}`, PW - 34, 42, 44, '#7a2238', { font: 'Bungee', align: 'right' }); } else { txt(c, SONG[p], 34, 42, 38, '#7a2238', { font: 'Bowlby', align: 'left' }); txt(c, 'LOCKED', PW - 34, 42, 38, '#7a5050', { font: 'Bungee', align: 'right' }); }
+  const N = PAGES[p].length, shut = p === LAST; if (!shut) { X.fit(c, SONG[p], 34, 42, 38, PW - 200, '#7a2238', 'Bowlby', { align: 'left' }); txt(c, `${album.on(p)}/${N}`, PW - 34, 42, 44, '#7a2238', { font: 'Bungee', align: 'right' }); } else { txt(c, SONG[p] || EP[p], 34, 42, 38, '#7a2238', { font: 'Bowlby', align: 'left' }); txt(c, 'LOCKED', PW - 34, 42, 38, '#7a5050', { font: 'Bungee', align: 'right' }); }
   PAGES[p].forEach((A, i) => { const [x, y, w, h] = cell(p, i), cx = x + w / 2, press = o.press === i; if (shut) return locked(c, A, x, y, w, h, o.joke && o.at === i ? o.joke : 0, t); const q = album.get(A.id), due = album.due(A.id); at(c, cx, y + h / 2, 0, press ? .96 : 1, z => { z.translate(-cx, -y - h / 2);
     if (o.next === A.id) { const u = .5 + .5 * Math.sin(t * 5); rr(z, x + 12, y + 6, w - 24, h - 14, 22, `rgba(255,208,90,${.28 + u * .22})`, 6, '#e0982a'); } else rr(z, x + 12, y + 6, w - 24, h - 14, 22, 'rgba(255,248,234,.45)', 3, 'rgba(122,60,60,.25)');
     const ink = M.ART[A.id].ink, n = w < 400 ? .9 : 1; X.fit(z, A.land, cx, y + 44, 44 * n, w - 50, ink, 'Bowlby'); const sy = y + (q.s ? 184 : 162); if (q.s) M.draw(z, A.id, q.s, cx + q.x * (w < 400 ? 8 : 46), sy + q.y * 9, q.r, (q.s === 3 ? .7 : .77) * (w < 400 ? .93 : 1), o.still ? null : t); else M.draw(z, A.id, 0, cx, sy, 0, .72 * n);
     if (due && !o.still) { const u = 1 + .06 * Math.sin(t * 9); at(z, cx, sy, -.08, u * (w < 400 ? .82 : 1), m => { rr(m, -176, -42, 352, 84, 20, '#c8323c', 7); txt(m, 'TAP TO STAMP', 0, 3, 42, '#fff3d6', { font: 'Bungee' }); }); }
     if (!q.s) X.fit(z, A.name, cx, y + h - 38, 38, w - 46, '#6a4444', 'Lilita'); }); });
   // 下面一條：總分和翻頁書籤
-  const sum = scores.total(), mid = p && !shut && !o.still; if (!o.still) TABS(p).forEach((T, d) => { if (!T) return; const [bx, by, bw, bh] = T, to = p + (d ? 1 : -1), pr = o.press === 8 + d ? 5 : 0, g = d ? 1 : -1, ax = d ? bx + bw - 36 : bx + 36; rr(c, bx, by + 8, bw, bh, 20, INK); rr(c, bx, by + pr, bw, bh, 20, ['#7a2238', '#2f7a3a', '#1f7a8a'][to], 7); txt(c, bw > 300 ? EP[to] : EP[to].replace('ISODE', '.'), bx + bw / 2 - 24 * g, by + bh / 2 + 3 + pr, bw > 300 ? 46 : 42, '#fff3d6', { font: 'Bungee' }); ln(c, [[ax - 10 * g, by + bh / 2 - 20 + pr, 1], [ax + 10 * g, by + bh / 2 + pr, 1], [ax - 10 * g, by + bh / 2 + 20 + pr, 1]], 12, '#ffd05a'); });
-  const by = TY; if (shut) { txt(c, 'More blunders', PW - 34, by + 32, 42, '#7a5050', { align: 'right' }); txt(c, 'coming soon', PW - 34, by + 78, 38, '#7a5050', { align: 'right' }); } else { const x = o.still || mid ? PW / 2 : 34, a = { align: o.still || mid ? 'center' : 'left' }; X.fit(c, sum ? X.num(sum) : EP[p], x, by + 34, 58, mid ? 440 : 500, INK, 'Bungee', a); txt(c, sum ? 'points in total' : 'No points yet', x, by + 82, 36, '#7a5050', a); }
+  const sum = scores.total(), mid = p && !shut && !o.still; if (!o.still) TABS(p).forEach((T, d) => { if (!T) return; const [bx, by, bw, bh] = T, to = p + (d ? 1 : -1), pr = o.press === 8 + d ? 5 : 0, g = d ? 1 : -1, ax = d ? bx + bw - 36 : bx + 36; rr(c, bx, by + 8, bw, bh, 20, INK); rr(c, bx, by + pr, bw, bh, 20, ['#7a2238', '#2f7a3a', '#1f7a8a', '#b8642a', '#2d5fa8', '#c0307a', '#d8641a', '#c08a1c'][to], 7); txt(c, bw > 300 ? EP[to] : EP[to].replace('ISODE', '.'), bx + bw / 2 - (EP[to].length > 11 && bw < 300 ? 30 : 24) * g, by + bh / 2 + 3 + pr, bw > 300 ? 46 : EP[to].length > 11 ? 35 : 42, '#fff3d6', { font: 'Bungee' }); ln(c, [[ax - 10 * g, by + bh / 2 - 20 + pr, 1], [ax + 10 * g, by + bh / 2 + pr, 1], [ax - 10 * g, by + bh / 2 + 20 + pr, 1]], 12, '#ffd05a'); });
+  const by = TY; if (shut) { txt(c, 'More blunders', PW - 34, by + 32, 42, '#7a5050', { align: 'right' }); txt(c, 'coming soon', PW - 34, by + 78, 38, '#7a5050', { align: 'right' }); } else { const x = o.still || mid ? PW / 2 : 34, a = { align: o.still || mid ? 'center' : 'left' }; if (o.still) { X.fit(c, sum ? X.num(sum) : EP[p], x, by + 34, 58, 500, INK, 'Bungee', a); txt(c, sum ? 'points in total' : 'No points yet', x, by + 82, 36, '#7a5050', a); } else { X.fit(c, sum ? X.num(sum) + ' points' : EP[p], x, by + 24, sum ? 46 : 52, mid ? 440 : 500, INK, 'Bungee', a); const pr = o.press === 10 ? 4 : 0, bw = 248, bx = p ? PW / 2 - 124 : 30, yy = by + 54 + pr; rr(c, bx, yy, bw, 50, 25, '#fff8ea', 5); txt(c, `Page ${p + 1} of ${LAST + 1}`, bx + bw / 2 - 16, yy + 26, 34, INK); poly(c, [[bx + bw - 46, yy + 19], [bx + bw - 20, yy + 19], [bx + bw - 33, yy + 34]], '#c0392b', 0); } }
   if (!shut && album.full(p)) at(c, PW / 2, HEAD + 118, -.16, .8, z => { const G = album.golden(p), col = G ? '#a86a1a' : '#c0392b'; el(z, 0, 0, 84, 84, G ? '#ffe08a' : 'rgba(255,248,234,.94)', 8, col); el(z, 0, 0, 70, 70, null, 3.5, col); for (const [s, y, size, font] of BONUS[p]) txt(z, s, 0, y, size, col, { font }); });
 }
 function locked(c, A, x, y, w, h, joke, t) { const sk = joke ? Math.sin(t * 40) * 7 * Math.max(0, 1 - joke * 2) : 0, cx = x + w / 2; at(c, sk, 0, 0, 1, z => { rr(z, x + 12, y + 6, w - 24, h - 14, 22, 'rgba(90,50,60,.16)', 3, 'rgba(122,60,60,.3)'); txt(z, A.land, cx, y + 44, 44, '#8a4a4a', { font: 'Bowlby' }); for (let n = 0; n < 2; n++) M.draw(z, A.id, 0, cx, y + 160, 0, .7); lock(z, cx, y + 160, 1.5); X.fit(z, A.line, cx, y + h - 38, 36, w - 46, '#7a5050', 'Lilita'); }); }
@@ -1494,8 +1623,14 @@ function passport(c, t, o = {}) {
   rr(c, -20, -16, PW + 52, PH + 50, 34, 'rgba(20,10,30,.35)'); rr(c, -30, -30, PW + 60, PH + 60, 34, '#7a2238', 9); rr(c, -16, -16, PW + 32, PH + 32, 24, null, 4, 'rgba(240,200,112,.55)');
   const at0 = o.turn || 0, n = Math.min(LAST, Math.floor(at0)), u = at0 - n; c.save(); c.beginPath(); c.roundRect(0, 0, PW, PH, 16); c.clip(); if (u > 0) sheet(c, t, n + 1, o); { const k = Math.cos(u * PI / 2); at(c, 0, 0, 0, [Math.max(.002, k), 1], z => { sheet(z, t, n, o); if (u) rect(z, 0, 0, PW, PH, `rgba(60,20,30,${u * .35})`); }); } c.restore();
 }
-// 旅人跟著下一站換打扮
-const LOOK = { es: { puff: 1.1, look: [0, .7], mouth: { o: .08, w: .5, s: .3 }, blush: .5, hat: Q.partyHat('#8a5ac8') }, jp: { look: [.2, .7], mouth: { o: .5, s: 1 }, hat: S => { const x = S.ctx, k = S.k; sh(x, [[-86, -58], [k * 12, -86], [86, -58], [86, -28], [k * 12, -56], [-86, -28]], '#fffaf0', 6); el(x, k * 16, -70, 13, 13, '#d8402f', 0); } }, dk: { look: [.6, -.3], mouth: { o: .1, w: .8, s: -.3 }, brow: .7, browA: -.5, tint: ['#a8622c', .4], hat: Q.partyHat('#8a5ac8') }, it: { shades: true, mouth: { o: .3, s: 1 }, brow: .5 }, gr: { look: [-.7, -.5], mouth: { o: .3, w: .7, s: -.4 }, open: 1.15, brow: .8, browA: -.6 }, th: { shades: true, mouth: { o: .4, s: 1 }, brow: .6 }, tw: { eyes: 'star', look: [.6, -.3], blush: .6, mouth: { o: .6, s: 1 }, brow: .8 }, de: { brow: -.3, browA: .9, mouth: { o: .5, s: .9, smirk: 1 }, hat: S => { sh(S.ctx, [[-88, -44], [0, -70], [88, -44], [86, -18], [0, -42], [-86, -18]], '#d8402f', 6); sh(S.ctx, [[-86, -36], [-130, -50], [-140, -10, 1], [-90, -20]], '#d8402f', 5); } }, all: { eyes: 'happy', mouth: { o: .7, s: 1 }, blush: .6 } };
+// 旅人跟著下一站換打扮；who 是第六集起的扎染 T 恤（HIN 印度、HTR 土耳其、HJ 外套穿回去）
+const WOB = { hr: .1 }, hero = (l, done) => l.who || done ? require('./art/ep6-mv.js')[l.who || 'HJ'] : K.HERO, dyed = () => !!(album.on(5) + album.on(6));
+const LOOK = { es: { puff: 1.1, look: [0, .7], mouth: { o: .08, w: .5, s: .3 }, blush: .5, hat: Q.partyHat('#8a5ac8') }, jp: { look: [.2, .7], mouth: { o: .5, s: 1 }, hat: S => { const x = S.ctx, k = S.k; sh(x, [[-86, -58], [k * 12, -86], [86, -58], [86, -28], [k * 12, -56], [-86, -28]], '#fffaf0', 6); el(x, k * 16, -70, 13, 13, '#d8402f', 0); } }, dk: { look: [.6, -.3], mouth: { o: .1, w: .8, s: -.3 }, brow: .7, browA: -.5, tint: ['#a8622c', .4], hat: Q.partyHat('#8a5ac8') }, it: { shades: true, mouth: { o: .3, s: 1 }, brow: .5 }, gr: { look: [-.7, -.5], mouth: { o: .3, w: .7, s: -.4 }, open: 1.15, brow: .8, browA: -.6 }, th: { shades: true, mouth: { o: .4, s: 1 }, brow: .6 }, tw: { eyes: 'star', look: [.6, -.3], blush: .6, mouth: { o: .6, s: 1 }, brow: .8 }, de: { brow: -.3, browA: .9, mouth: { o: .5, s: .9, smirk: 1 }, hat: S => { sh(S.ctx, [[-88, -44], [0, -70], [88, -44], [86, -18], [0, -42], [-86, -18]], '#d8402f', 6); sh(S.ctx, [[-86, -36], [-130, -50], [-140, -10, 1], [-90, -20]], '#d8402f', 5); } }, fi: { hat: S => require('./art/ep3-mv.js').frostHat(.9)(S), tint: ['#6ab8ff', .4], open: 1.25, iris: .5, mouth: { o: .3, w: 1.2, s: -.3 }, brow: .8, browA: -.7 }, bg: { eyes: 'spiral', mouth: { o: .4, s: .9 }, brow: .6 }, ar: { eyes: 'tight', tint: ['#a8d05a', .35], mouth: { wavy: 1 }, browA: .6 },
+  au: { eyes: 'tight', puff: .6, tint: ['#8aa83a', .35], mouth: { wavy: 1 }, browA: .5 }, xm: { look: [.3, -1], open: 1.25, iris: .6, brow: .9, browA: -.7, mouth: { o: .3, w: .8, s: -.3 }, hat: S => { const M = require('./art/ep4-mv.js'); M.zipTies(S.ctx, S.sway[2]); M.helmet(S.ctx, S.k); } }, xs: { shades: true, tint: ['#e85a3a', .3], mouth: { o: .5, s: 1 }, brow: .5 },
+  is: { look: [-.8, .3], open: 1.25, iris: .55, brow: .8, browA: -.6, mouth: { o: .4, w: .7, s: -.3 }, hat: S => require('./art/ep5-mv.js').nightcap('#4a6ac0', 0)(S) }, ch: { look: [0, -1], mouth: { o: .3, s: 1 }, brow: .7, blush: .5, hat: S => L.at(S.ctx, 0, -112, 0, .62, z => require('./art/ep5-mv.js').gp(z, { t: S.sway[2], mood: 'happy' })) }, gb: { eyes: 'spiral', mouth: { o: .5, s: .9 }, brow: .6, hat: S => require('./art/ep5-mv.js').mudFace(S) },
+  in: { who: 'HIN', ...WOB, look: [.4, -.3], open: 1.15, mouth: { o: .3, w: .8, s: -.2 }, brow: .8, browA: -.4 }, tr: { who: 'HTR', look: [.5, -.8], mouth: { o: .5, s: 1 }, brow: .8, blush: .4 }, nl: { who: 'HJ', mouth: { o: .3, s: .8 }, brow: .5, blush: .5, hat: Q.partyHat('#ff7a1f') },
+  mx: { who: 'HJ', eyes: 'tight', tint: ['#ff5a3a', .35], mouth: { o: .7, s: -.2 }, brow: .6, sweat: true }, br: { who: 'HJ', shades: true, mouth: { o: .4, s: 1 }, brow: .5 }, ca: { who: 'HJ', eyes: 'happy', blush: .6, mouth: { o: .3, s: 1 }, brow: .4 },
+  all: { eyes: 'happy', mouth: { o: .7, s: 1 }, blush: .6 } };
 
 function create(api) {
   let view = null, t = 0, bg = null, joke = 0, who = 0, press = -1, party = 0, page = 0, turn = 0;
@@ -1505,24 +1640,24 @@ function create(api) {
   return {
     layout(v) { view = v; const w = 1080 + v.ox * 2, c = L.createCanvas(w * v.res, v.H * v.res), x = c.getContext('2d'); x.scale(v.res, v.res); at(x, w / 2, v.H / 2, 0, Math.max(1, v.H / 1900, w / 1300), z => ST.mapwall(z, w + 40, v.H + 40)); bg = c; },
     enter(p = 0) { joke = 0; press = -1; page = turn = p; }, celebrate() { party = 4; }, poke(i) { who = i; joke = .001; api.audio.sfx.hmph(); }, press(i) { press = i; },
-    page: () => page, turn(p) { p = clamp(p, 0, LAST); if (p === page) return false; page = p; joke = 0; api.audio.sfx.whiff(); return true; },
-    slots() { const l = lay(), f = ([x, y, w, h]) => [l.px + x * l.s, l.py + y * l.s, w * l.s, h * l.s]; return { tabs: TABS(page).map(T => T && f(T)), cells: PAGES[page].map((_, i) => f(cell(page, i))) }; },
+    pages: () => PAGES.map((q, i) => ({ ep: EP[i], song: SONG[i] || q[0].land[0] + q[0].land.slice(1).toLowerCase(), on: i < LAST ? album.on(i) : -1, of: q.length })), page: () => page, turn(p) { p = clamp(p, 0, LAST); if (p === page) return false; if (Math.abs(p - turn) > 1.01) turn = p + Math.sign(turn - p); /* 跳很遠時只翻最後一頁 */ page = p; joke = 0; api.audio.sfx.whiff(); return true; },
+    slots() { const l = lay(), f = ([x, y, w, h]) => [l.px + x * l.s, l.py + y * l.s, w * l.s, h * l.s]; return { dex: DEX(page) && f(DEX(page)), tabs: TABS(page).map(T => T && f(T)), cells: PAGES[page].map((_, i) => f(cell(page, i))) }; },
     update(dt) { t += dt; turn = api.reduced ? page : turn + clamp(page - turn, -dt * 3, dt * 3); if (joke) { joke += dt; if (joke > 2.4) joke = 0; } party = Math.max(0, party - dt); },
     draw(c) {
       const { H, ox, top } = view, W = 1080 + ox * 2, l = lay(), n = album.next(), all = album.gold(), b = bob(t); c.drawImage(bg, -ox, 0, W, H);
       c.save(); c.setLineDash([24, 20]); c.lineDashOffset = -t * 60; ln(c, [[-60, top + 420], [240, top + 260], [560, top + 400], [900, top + 230], [1160, top + 330]], 9, 'rgba(255,243,214,.8)'); c.restore();
-      const hs = l.head, hy = l.py + 246 * hs; K.person(c, K.HERO, { t, x: 540, y: hy - Math.abs(b) * 7, s: hs, legs: false, sway: [-b * 7, -Math.abs(b) * 5, t * 4], hr: b * .04, aL: { x: -40, y: 60, hand: 'fist' }, aR: { x: 40, y: 60, hand: 'fist' }, ...(joke ? { eyes: 'normal', open: 1.2, iris: .5, look: [-.5, 1], brow: .9, browA: -.7, mouth: { wavy: 1 }, sweat: true } : LOOK[all ? 'all' : n.id]) });
+      const hs = l.head, hy = l.py + 246 * hs; const lk = joke ? { who: LOOK[all ? 'all' : n.id].who } : LOOK[all ? 'all' : n.id]; K.person(c, hero(lk, all && dyed()), { t, x: 540, y: hy - Math.abs(b) * 7, s: hs, legs: false, sway: [-b * 7, -Math.abs(b) * 5, t * 4], hr: b * .04, aL: { x: -40, y: 60, hand: 'fist' }, aR: { x: 40, y: 60, hand: 'fist' }, ...(joke ? { eyes: 'normal', open: 1.2, iris: .5, look: [-.5, 1], brow: .9, browA: -.7, mouth: { wavy: 1 }, sweat: true } : LOOK[all ? 'all' : n.id]) });
       at(c, l.px, l.py, 0, l.s, z => passport(z, t, { next: n.id, joke, at: who, press, turn: Math.floor(turn) + eio(turn % 1) }));
       for (const g of [-1, 1]) at(c, 540 + g * 330 * l.s, l.py - 62 * l.s, PI / 2, 1.35 * l.s, z => { K.drawHand(z, 'fist', K.HERO.skin, g); }); // 手抓著護照上緣
       const lw = l.logoW; c.drawImage(X.logo(), 540 - lw * .56, top + 14, lw * 1.12, lw * 1.12 * .554);
-      if (joke) Q.pop(c, SOON[who].joke, 540, l.py + (HEAD + ROW * (who > 1 ? 1 : 2) - (who > 1 ? 20 : 60)) * l.s, 78, joke, { dur: 2.4, fill: '#ff7a6a', rot: -.03 }); if (party && !api.reduced) at(c, -ox, 0, 0, 1, z => Q.confetti(z, t, 70, 12, W, H, 1.3));
+      if (joke) Q.pop(c, SOON[who].joke, 540, l.py + (HEAD + ROW * (who > 1 ? 2 : 1) - 26) * l.s, 78, joke, { dur: 2.4, fill: '#ff7a6a', rot: -.03 }); if (party && !api.reduced) at(c, -ox, 0, 0, 1, z => Q.confetti(z, t, 70, 12, W, H, 1.3));
     },
     down() { }, key() { }, busy: () => false, warm: () => false,
     picture(player) { // 分享整本護照
-      const p = Math.min(page, LAST - 1), v = L.createCanvas(1080, 1350), c = v.getContext('2d'), k = album.count(), land = player.sure() ? player.land() : ''; at(c, 540, 675, 0, 1, z => ST.mapwall(z, 1100, 1370)); K.person(c, K.HERO, { t: .8, blink: false, x: 540, y: 520, s: .82, legs: false, ...LOOK.all, aL: { x: -40, y: 60, hand: 'fist' }, aR: { x: 40, y: 60, hand: 'fist' } });
+      const p = Math.min(page, LAST - 1), v = L.createCanvas(1080, 1350), c = v.getContext('2d'), k = album.count(), land = player.sure() ? player.land() : ''; at(c, 540, 675, 0, 1, z => ST.mapwall(z, 1100, 1370)); K.person(c, hero({}, dyed()), { t: .8, blink: false, x: 540, y: 520, s: .82, legs: false, ...LOOK.all, aL: { x: -40, y: 60, hand: 'fist' }, aR: { x: 40, y: 60, hand: 'fist' } });
       at(c, 540 - PW * .93 / 2, 330, 0, .93, z => passport(z, 1, { still: 1, turn: p })); for (const g of [-1, 1]) at(c, 540 + g * 330, 330 - 58, PI / 2, 1.25, z => K.drawHand(z, 'fist', K.HERO.skin, g)); c.drawImage(X.logo(), 14, 14, 360, 200); if (land) { rr(c, 896, 34, 148, 113, 10, INK); player.paint(c, land, 900, 38, 140); }
-      rect(c, 0, 1212, 1080, 138, '#7a2238'); rect(c, 0, 1208, 1080, 8, INK); txt(c, k === LIST.length ? 'Eight countries. Zero dignity.' : `${k} of ${LIST.length} stamps. How many can you get?`, 540, 1252, 46, '#ffd98a'); txt(c, 'Song and videos on YouTube: Flight404Music', 540, 1310, 40, '#fff3d6'); return v; },
-    alt: () => `Your open passport. ${album.count()} of ${LIST.length} stamps. ${EP[page].toLowerCase()}, ${SONG[page].toLowerCase()}. ${scores.total()} points`, shareText: () => `${album.count()} of ${LIST.length} stamps and ${X.num(scores.total())} points in my Blunder Passport.`,
+      rect(c, 0, 1212, 1080, 138, '#7a2238'); rect(c, 0, 1208, 1080, 8, INK); txt(c, k === LIST.length ? 'Twenty-three stamps. Zero dignity.' : `${k} of ${LIST.length} stamps. How many can you get?`, 540, 1252, 46, '#ffd98a'); txt(c, 'Song and videos on YouTube: Flight404Music', 540, 1310, 40, '#fff3d6'); return v; },
+    alt: () => `Your open passport. ${album.count()} of ${LIST.length} stamps. ${EP[page].toLowerCase()}${SONG[page] ? ', ' : '. '}${SONG[page] ? SONG[page].toLowerCase() + '. ' : ''}${scores.total()} points`, shareText: () => `${album.count()} of ${LIST.length} stamps and ${X.num(scores.total())} points in my Blunder Passport.`,
   };
 }
 module.exports = { create };
@@ -1566,7 +1701,7 @@ module.exports = { create };
 MOD['engine.js'] = (module, require) => {
 // 遊戲外殼：畫面大小、觸控、換畫面、暫停、靜音、蓋章、結果頁、分享。每一關自己的玩法在 levels/ 裡，護照首頁在 home.js
 const { MV_URL, GAME_URL, SOLO, MORE_URL } = require('./config.js'), L = require('./art/lib.js'), audio = require('./audio.js'), scores = require('./scores.js'), player = require('./player.js'), { store } = scores;
-const { LIST, SOON, PAGES, BY, grade } = require('./atlas.js'), album = require('./album.js');
+const { LIST, SOON, PAGES, DISC, BY, grade } = require('./atlas.js'), album = require('./album.js');
 const $ = id => document.getElementById(id), stage = $('stage'), ctx = stage.getContext('2d'), rm = matchMedia('(prefers-reduced-motion: reduce)'), now = () => document.body.dataset.screen;
 const api = { audio, get reduced() { return rm.matches; }, buzz: p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }, finish, stamped, footH: () => foot };
 const home = require('./home.js').create(api), stamping = require('./stamping.js').create(api), levels = {};
@@ -1601,10 +1736,10 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'IMG' &
 const KEYS = [' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']; for (const n of ['keydown', 'keyup']) addEventListener(n, e => { if (!KEYS.includes(e.key) || e.repeat || paused || !(scene.busy() || now() === 'stamping') || document.querySelector('dialog[open]')) return; e.preventDefault(); const on = n === 'keydown'; if (scene.tap) { if (on && e.key === ' ') scene.key(); } else scene.key(e.key, on); });
 
 // iPhone 要在「點完放開」才准出聲：首頁點哪裡都會先放歌
-// 第一頁放第一集的歌，第二頁放第二集的。第二集的歌翻到第二頁才下載，還沒拿到就先放第一集
-const CHORUS = [45.45, 60.43, 0, 0], refrain = () => audio.song.start(CHORUS[audio.song.disc()]), chorus = () => { if ((now() === 'home' || now() === 'title') && !audio.song.playing()) { audio.unlock(); refrain(); } };
-const side = () => now() === 'home' ? home.page() === 1 ? 1 : 0 : A.ep - 1; let spun = 0; // 現在該放哪一首
-function record() { const n = SOLO ? 0 : side(), id = ++spun; if (n && !audio.song.loaded(1)) { audio.song.need(1).then(() => { if (id === spun && audio.song.loaded(1) && (now() === 'home' || now() === 'title')) record(); }); return; } if (audio.song.disc() === n) return; const on = audio.song.playing(); audio.song.use(n); if (on) refrain(); }
+// 每一頁放那一集的歌。第二集以後的歌翻到那一頁才下載，還沒拿到就先放原本那首
+const CHORUS = [45.45, 60.43, 0, 0, 50.24, 62.5, 53.5, 76.84, 55.8], refrain = () => audio.song.start(CHORUS[audio.song.disc()]), chorus = () => { if ((now() === 'home' || now() === 'title') && !audio.song.playing()) { audio.unlock(); refrain(); } };
+const side = () => now() === 'home' ? DISC[home.page()] || 0 : DISC[A.ep - 1]; let spun = 0; // 現在該放哪一首
+function record() { const n = SOLO ? 0 : side(), id = ++spun; if (n && !audio.song.loaded(n)) { audio.song.need(n).then(() => { if (id === spun && audio.song.loaded(n) && (now() === 'home' || now() === 'title')) record(); }); return; } if (audio.song.disc() === n) return; const on = audio.song.playing(); audio.song.use(n); if (on) refrain(); }
 stage.addEventListener('click', chorus);
 // touchend 被擋掉時 click 不會來，所以首頁自己補一次
 stage.addEventListener('touchend', () => { if (now() === 'title' || now() === 'home') stage.click(); });
@@ -1621,19 +1756,19 @@ function goHome(party) { // 護照首頁；單獨的葡萄頁沒有護照，回�
 function offer(shut) { // 首頁最大顆的按鈕：跟著現在翻到的那一頁走。shut = 翻到還鎖著的預告頁
   const n = album.next(), first = !album.get(n.id).g, fresh = !LIST.some(a => album.get(a.id).g) && n.id === 'es' && !shut, due = LIST.find(a => album.due(a.id));
   $('go').textContent = due ? 'Stamp it!' : fresh ? n.go : first ? n.next : album.gold() ? 'Play again' : 'Go for gold'; $('go').onclick = () => due ? toStamp(due) : fresh ? (pick(n), begin()) : toTitle(first || !album.gold() ? n : LIST[Math.floor(Math.random() * LIST.length)]);
-  $('tease').textContent = due ? `You earned the ${name(due)} stamp. Press it in!` : shut ? 'Episode III is still locked. ' + (first ? 'Play this one first!' : 'More blunders coming soon.') : fresh || (first && !album.count()) ? n.how : first ? `${LIST.length - album.count()} ${LIST.length - album.count() === 1 ? 'stamp' : 'stamps'} to go. Tap any country to play.` : album.gold() ? 'All gold. The border guards know your name.' : `${name(n)} next: ${n.marks[Math.min(2, album.get(n.id).g)]} ${n.unit(9)} for ${G[album.get(n.id).g + 1]}.`;
+  $('tease').textContent = due ? `You earned the ${name(due)} stamp. Press it in!` : shut ? 'Episode VIII is still locked. ' + (first ? 'Play this one first!' : 'More blunders coming soon.') : fresh || (first && !album.count()) ? n.how : first ? `${LIST.length - album.count()} ${LIST.length - album.count() === 1 ? 'stamp' : 'stamps'} to go. Tap any country to play.` : album.gold() ? 'All gold. The border guards know your name.' : `${name(n)} next: ${n.marks[Math.min(2, album.get(n.id).g)]} ${n.unit(9)} for ${G[album.get(n.id).g + 1]}.`;
 }
 const G = require('./art/stamps.js').GRADE, name = a => a.land[0] + a.land.slice(1).toLowerCase();
 function toTitle(a, silent) { // 關卡介紹：旁邊自己示範一次
   pick(a); quiet(); result = null; screen('title'); level.home(); set(level); record(); $('name').textContent = a.name; $('how').textContent = a.how; $('play').textContent = a.go; showBest(); stage.setAttribute('aria-label', `${a.name}. ${a.how}`); if (silent !== true) chorus();
 }
-function begin() { audio.unlock(); $('hint').hidden = true; result = null; finger = null; screen('play'); if (audio.song.disc() !== A.ep - 1) audio.song.use(A.ep - 1); stage.focus({ preventScroll: true }); if (scene !== level) set(level); level.start(); }
+function begin() { audio.unlock(); $('hint').hidden = true; result = null; finger = null; screen('play'); if (audio.song.disc() !== DISC[A.ep - 1]) audio.song.use(DISC[A.ep - 1]); stage.focus({ preventScroll: true }); if (scene !== level) set(level); level.start(); }
 function showBest() { const q = album.get(A.id), top = scores.top(A.id), es = A.id === 'es', goal = q.g < 3 ? `${A.marks[q.g] || ''} ${q.g || es ? A.unit(9) + ' for ' + G[q.g + 1] : ''}`.trim() : ''; $('best').textContent = SOLO && top ? `Your best: ${num(top)} points, ${mid('es', Math.max(...scores.runs('es').map(x => x.m)))}` : top || q.n ? `Your best: ${top ? num(top) + ' points' : q.n + ' ' + A.unit(q.n)}. ${goal ? 'Next: ' + goal : 'You are a legend.'}` : audio.level() ? 'Sound on! The song plays while you play.' : 'Quiet mode. Music is one tap away.'; $('best2').hidden = !scores.world && !top; }
 let place = 0, state = '', fresh = false;
 function finish(r) { // 一關結束：記成績，有新等級就先去蓋章
   r.grade = grade(A, r); r.isBest = album.earn(A.id, r.grade, A.metric(r)); place = scores.keep(A.id, r, A.metric(r), A.id === 'es' ? r.rounds : [r.win ? 1 : 0, r.done, r.n, r.score]); if (album.due(A.id) && !SOLO) toStamp(A, r); /* 葡萄頁不蓋章，章會留在護照裡等他去蓋 */ else { fresh = filled = false; showResult(r); }
 }
-let waiting = null, had = false, filled = false; function toStamp(a, r = null) { pick(a); quiet(); waiting = r; if (audio.song.loaded(a.ep - 1)) audio.song.use(a.ep - 1); had = album.full(album.page(a.id)); $('hint').hidden = true; audio.unlock(); stamping.begin(a.id); screen('stamping'); set(stamping); stage.setAttribute('aria-label', stamping.alt()); $('say').textContent = stamping.alt(); stage.focus({ preventScroll: true }); refrain(); }
+let waiting = null, had = false, filled = false; function toStamp(a, r = null) { pick(a); quiet(); waiting = r; if (audio.song.loaded(DISC[a.ep - 1])) audio.song.use(DISC[a.ep - 1]); had = album.full(album.page(a.id)); $('hint').hidden = true; audio.unlock(); stamping.begin(a.id); screen('stamping'); set(stamping); stage.setAttribute('aria-label', stamping.alt()); $('say').textContent = stamping.alt(); stage.focus({ preventScroll: true }); refrain(); }
 function stamped(id) { fresh = true; filled = !had && album.full(album.page(id)); if (waiting) { const r = waiting; waiting = null; r.pressed = true; showResult(r); } else goHome(album.full(album.page(id))); } // filled：這一章剛好把這一頁蓋滿
 function showResult(r) {
   result = r; const card = $('card'), c = card.getContext('2d'), es = A.id === 'es'; state = '';
@@ -1642,7 +1777,7 @@ function showResult(r) {
   // 剛蓋完章：主按鈕帶去下一站，重玩放旁邊；平常主按鈕就是再來一次
   album.lean = album.page(A.id); const n = album.next(), go = fresh && !SOLO && !(n.id === A.id); $('next').hidden = !go; $('again').hidden = go; $('retry').hidden = !go; $('book').hidden = go || SOLO; const see = filled || album.get(n.id).g; $('next').textContent = see ? 'See my passport' : n.next; $('next').onclick = () => see ? goHome(true) : toTitle(n);
   screen('result'); if (scene !== level) set(level); $('result').classList.remove('live'); setTimeout(() => $('result').classList.add('live'), 550); // 剛剛還在狂點，先擋一下避免誤按
-  if (r.type === 'burst' && !r.pressed || (!es && !r.pressed)) { if (audio.song.disc() < 2 || !r.win) refrain(); } else audio.song.setRate(1); picture = null; // 歌停掉的，從副歌接著放；其他情況歌繼續走
+  if (r.type === 'burst' && !r.pressed || (!es && !r.pressed)) { if (![2, 3].includes(audio.song.disc()) || !r.win) refrain(); } else audio.song.setRate(1); picture = null; // 歌停掉的，從副歌接著放；其他情況歌繼續走
   // 蓋章
   const base = L.createCanvas(1080, 1350); base.getContext('2d').drawImage(card, 0, 0); const [x, y, rot, s] = level.stampAt, t0 = performance.now() + 420, fast = rm.matches;
   (function hit(ms) { if (result !== r) return; const u = fast ? 1 : L.clamp((ms - t0) / 150); if (u > 0) { c.drawImage(base, 0, 0); c.save(); c.globalAlpha = .4 + .6 * u; L.at(c, x, y, rot, s * L.lerp(2.3, 1, u * u), q => level.stamp(q, r)); c.restore(); } if (u < 1) return requestAnimationFrame(hit); audio.sfx.stamp(); api.buzz(30); card.classList.remove('thud'); void card.offsetWidth; card.classList.add('thud'); })(performance.now());
@@ -1652,11 +1787,11 @@ function showResult(r) {
 // ---------- 護照上的格子：畫在畫布上，真正能按的是疊在上面的透明按鈕。左右滑或按書籤可以翻頁 ----------
 const cap = b => { b.type = 'button'; b.className = 'slot'; $('slots').append(b); return b; }, press = (b, i, f) => { b.onpointerdown = () => home.press(i); b.onpointerup = b.onpointerleave = b.onpointercancel = () => home.press(-1); b.onclick = () => { home.press(-1); if (!swiped) f(); }; return b; };
 const slots = PAGES[0].map((_, i) => press(cap(document.createElement('button')), i, () => { const p = home.page(), x = PAGES[p][i]; if (!BY[x.id]) { audio.unlock(); home.poke(i); $('say').textContent = `${name(x)} is locked. ${x.line}.`; chorus(); return; } album.due(x.id) ? toStamp(x) : toTitle(x); }));
-let flipAt = 0; const flip = d => { const T = performance.now(); if (T - flipAt < 450) return; if (home.turn(home.page() + d)) { flipAt = T; audio.unlock(); /* 不小心連點兩下也只翻一頁 */ const p = home.page(), shut = !BY[PAGES[p][0].id]; if (!shut) album.lean = p; offer(shut); place2(); stage.setAttribute('aria-label', home.alt()); record(); chorus(); } }, tabs = [-1, 1].map((d, i) => press(cap(document.createElement('button')), 8 + i, () => flip(d))); let swipeAt = null, swiped = false;
+let flipAt = 0; const flip = d => { const T = performance.now(); if (T - flipAt < 450) return; leaf(home.page() + d); }, leaf = to => { const T = performance.now(); if (home.turn(to)) { flipAt = T; audio.unlock(); /* 不小心連點兩下也只翻一頁 */ const p = home.page(), shut = !BY[PAGES[p][0].id]; if (!shut) album.lean = p; offer(shut); place2(); stage.setAttribute('aria-label', home.alt()); record(); chorus(); } }, tabs = [-1, 1].map((d, i) => press(cap(document.createElement('button')), 8 + i, () => flip(d))), dex = press(cap(document.createElement('button')), 10, openPages); let swipeAt = null, swiped = false;
 // 放開之後就不算滑了：滑鼠點完再移動，不能又翻一頁
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { swipeAt = null; setTimeout(() => { swiped = false; }); }, true);
 $('slots').addEventListener('pointerdown', e => { swipeAt = [e.clientX, e.clientY]; swiped = false; }, true); $('slots').addEventListener('pointermove', e => { if (!swipeAt || swiped) return; const dx = e.clientX - swipeAt[0], dy = e.clientY - swipeAt[1]; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.6) { swiped = true; home.press(-1); flip(dx < 0 ? 1 : -1); } }, true);
-function place2() { if (!view || scene !== home) return; const S = home.slots(), p = home.page(), put = (b, r) => { b.hidden = !r; if (!r) return; const [x, y, w, h] = r; b.style.cssText = `left:${(x + view.ox) * view.k}px;top:${y * view.k}px;width:${w * view.k}px;height:${h * view.k}px`; }; slots.forEach((b, i) => { put(b, S.cells[i]); if (b.hidden) return; const a = PAGES[p][i], q = BY[a.id] && album.get(a.id); b.setAttribute('aria-label', q ? `${name(a)}: ${a.name}. ${q.g ? G[q.g].toLowerCase() + ' stamp, best ' + q.n : 'No stamp yet'}. Play` : `${name(a)}: ${a.name}. Locked`); }); tabs.forEach((b, i) => { put(b, S.tabs[i]); b.setAttribute('aria-label', `Turn to page ${p + i * 2}, episode ${['', 'one', 'two', 'three'][p + i * 2]}`); }); }
+function place2() { if (!view || scene !== home) return; const S = home.slots(), p = home.page(), put = (b, r) => { b.hidden = !r; if (!r) return; const [x, y, w, h] = r; b.style.cssText = `left:${(x + view.ox) * view.k}px;top:${y * view.k}px;width:${w * view.k}px;height:${h * view.k}px`; }; slots.forEach((b, i) => { put(b, S.cells[i]); if (b.hidden) return; const a = PAGES[p][i], q = BY[a.id] && album.get(a.id); b.setAttribute('aria-label', q ? `${name(a)}: ${a.name}. ${q.g ? G[q.g].toLowerCase() + ' stamp, best ' + q.n : 'No stamp yet'}. Play` : `${name(a)}: ${a.name}. Locked`); }); put(dex, S.dex); dex.setAttribute('aria-label', `Page ${p + 1} of ${PAGES.length}. Show all pages`); tabs.forEach((b, i) => { put(b, S.tabs[i]); b.setAttribute('aria-label', `Turn to page ${p + i * 2}, episode ${['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][p + i * 2]}`); }); }
 
 // ---------- 代表國家和願望：排名表單和分享視窗各有一組，改一邊另一邊也會跟著變；都可以不選 ----------
 const extras = [...document.querySelectorAll('.extras')].map((box, share) => { // 第 0 組在分享視窗，第 1 組在排名表單
@@ -1665,6 +1800,10 @@ const extras = [...document.querySelectorAll('.extras')].map((box, share) => { /
   const go = d => { const n = player.WISHES.length + 1; player.setWish((player.wish() + d + n) % n); showExtras(); }; prev.onclick = () => go(-1); next.onclick = wish.onclick = () => go(1); land.onclick = openLands; return { share: !share, land, wish };
 });
 function showExtras() { for (const x of extras) { const c = x.share && !player.sure() ? '' : player.land(); x.land.replaceChildren(c ? player.flag(c, 44) : '+ Flag'); x.land.classList.toggle('on', !!c); if (c) x.land.append(Object.assign(document.createElement('span'), { textContent: player.NAME[c], className: 'nm' })); x.land.setAttribute('aria-label', c ? `Playing for ${player.NAME[c]}. Change` : 'Pick a country'); const w = player.WISHES[player.wish() - 1]; x.wish.replaceChildren(Object.assign(document.createElement('small'), { textContent: `My ${levelOf(BY.es).year} wish` }), w || 'None. Tap to pick one'); } if ($('sharebox').open) redraw(); }
+
+// ---------- 目錄：八頁一覽，點哪一頁就翻到哪一頁 ----------
+function openPages() { $('pages').replaceChildren(...home.pages().map((q, i) => { const b = document.createElement('button'), el = (t, c) => Object.assign(document.createElement('span'), { textContent: t, className: c }); b.type = 'button'; b.append(el(q.ep.slice(8), 'no'), el(q.song, 'ti'), el(q.on < 0 ? 'Locked' : `${q.on}/${q.of}`, 'st')); if (q.on === q.of) b.classList.add('full'); if (i === home.page()) b.setAttribute('aria-current', 'true'); b.setAttribute('aria-label', `Page ${i + 1}, ${q.ep.toLowerCase()}, ${q.song.toLowerCase()}. ${q.on < 0 ? 'Locked' : `${q.on} of ${q.of} stamps`}`); b.onclick = () => { $('pagebox').close(); leaf(i); }; return b; })); $('pagebox').showModal(); const c = $('pages').querySelector('[aria-current]'); c && c.focus({ preventScroll: true }); }
+$('closePages').addEventListener('click', () => $('pagebox').close());
 
 // ---------- 選國家：先列常用的，其他用搜尋 ----------
 function openLands() { $('seek').value = ''; showLands(); $('landbox').showModal(); $('landbox').focus(); }
@@ -1694,12 +1833,12 @@ for (const d of ['sharebox', 'scorebox', 'landbox', 'namebox', 'guide']) $(d).ad
 const shortDate = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), num = n => n.toLocaleString('en-US'), monthName = m => new Date(m + '-15T00:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const el = (tag, text, cls) => { const x = document.createElement(tag); if (text != null) x.textContent = text; if (cls) x.className = cls; return x; };
 let pane = 'mine', all = false, game = 'all';
-const picks = ['all', ...LIST.map(a => a.id)].map(g => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', g === 'all' ? 'Total points' : BY[g].name); b.append(g === 'all' ? 'TOTAL' : player.flag(g.toUpperCase(), 34)); b.onclick = () => { said = false; game = g; tab(pane); }; $('games').append(b); return [g, b]; });
+const picks = ['all', ...LIST.map(a => a.id)].map(g => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', g === 'all' ? 'Total points' : BY[g].name); b.append(g === 'all' ? 'TOTAL' : player.flag(BY[g].flag || g.toUpperCase(), 34)); b.onclick = () => { said = false; game = g; tab(pane); }; $('games').append(b); return [g, b]; });
 const mid = (g, m) => g === 'all' ? `${m} of ${LIST.length}` : g === 'es' ? plural(m, 'month') : `${m} of ${BY[g].of}`;
 function row(i, code, name, sub, mid, val, me, ghost) { const li = el('li', null, me ? 'me' : ghost ? 'ghost' : ''), who = el('span', null, 'who'); who.append(el('b', name)); li.append(el('span', i), code === null ? el('span', null, 'flag none') : player.flag(code, 28), who, el('span', mid, 'mid'), el('span', val, 'val')); if (sub) li.append(el('small', sub)); return li; }
 function show() {
   const B = scores.board(game), S = all ? B.A : B.M, rows = []; $('list').className = pane + (pane === 'mine' && game === 'all' ? ' sum' : '');
-  if (pane === 'mine' && game === 'all') { const n = scores.total(); if (n) LIST.forEach(a => rows.push(row('', a.id.toUpperCase(), name(a), '', '', scores.top(a.id) ? num(scores.top(a.id)) : 'Not yet'))); if (n) rows.push(row('', null, 'TOTAL', '', '', num(n), true)); $('empty').hidden = !!n; }
+  if (pane === 'mine' && game === 'all') { const n = scores.total(); if (n) LIST.forEach(a => rows.push(row('', a.flag || a.id.toUpperCase(), name(a), '', '', scores.top(a.id) ? num(scores.top(a.id)) : 'Not yet'))); if (n) rows.push(row('', null, 'TOTAL', '', '', num(n), true)); $('empty').hidden = !!n; }
   else if (pane === 'mine') { scores.runs(game).forEach((x, i) => rows.push(row(i + 1, '', shortDate(x.d), '', mid(game, x.m), num(x.s), result && x.id === result.id))); $('empty').hidden = rows.length > 0; }
   else { $('empty').hidden = true; let hit = false; const b = scores.best(game), mine = all ? b.all : b.m, n = scores.name();
     if (pane === 'world') S.top.forEach(([name, s, m, c, w], i) => { const me = !hit && name === n && s === mine; hit = hit || me; rows.push(row(i + 1, c, name, game === 'es' ? player.WISHES[w - 1] : '', mid(game, m), num(s), me)); });
@@ -1710,7 +1849,7 @@ function show() {
 const note = s => { $('note').textContent = s; }, canPost = () => scores.world && Object.keys(scores.ready()).length > 0 && state !== 'sent';
 function hintText() { if (pane === 'mine') return game === 'all' ? 'Your best run in each country, added up.' : ''; if (canPost()) { const k = Object.keys(scores.ready()).length; return k > 1 ? `Posts your best from ${k} countries. Everyone can see it.` : 'Everyone can see this, so no real names.'; } const what = pane === 'lands' ? 'Best 5 players of each country' : game === 'all' ? 'Best run in each country, added up' : 'Best run of every phone'; if (all) return what + ', all time.'; const [y, m] = scores.board(game).m.split('-'), left = Math.ceil((Date.UTC(+y, +m, 1) - 288e5 - Date.now()) / 864e5); return `${what}. ${monthName(scores.board(game).m)} ${left > 1 ? `ends in ${left} days` : 'ends today'}.`; }
 function tab(p, a = all) {
-  pane = p; all = a; for (const [id, on] of [['tabWorld', p === 'world'], ['tabLands', p === 'lands'], ['tabMine', p === 'mine'], ['tabMonth', !a], ['tabAll', a]]) $(id).setAttribute('aria-selected', on); for (const [g, b] of picks) b.setAttribute('aria-selected', g === game); $('board').textContent = game === 'all' ? 'Total points' : BY[game].name; const g = game;
+  pane = p; all = a; for (const [id, on] of [['tabWorld', p === 'world'], ['tabLands', p === 'lands'], ['tabMine', p === 'mine'], ['tabMonth', !a], ['tabAll', a]]) $(id).setAttribute('aria-selected', on); for (const [g, b] of picks) { b.setAttribute('aria-selected', g === game); if (g === game) requestAnimationFrame(() => { const r = $('games'); if (r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2; }); } /* 矮的手機上這一排可以左右滑 */ $('board').textContent = game === 'all' ? 'Total points' : BY[game].name; const g = game;
   $('when').hidden = p === 'mine'; $('tabMonth').textContent = monthName(scores.board(g).m); const can = p !== 'mine' && canPost(); $('join').hidden = !can; if (can) { const q = scores.ready(), k = Object.keys(q); $('nick').textContent = scores.name() || scores.tag(store.get('name')).padEnd(4, '_').slice(0, 4); $('send').textContent = k.length > 1 ? `Post ${k.length} scores` : `Post ${num(q[k[0]].s)}`; $('join').classList.toggle('nowish', !q.es); } show(); $('pane').scrollTop = 0;
   if (state !== 'sending') { note(hintText()); if (p !== 'mine') scores.load(g).then(() => { if (g !== game) return; $('tabMonth').textContent = monthName(scores.board(g).m); show(); if (state !== 'sending' && !said) note(hintText()); }, () => { if (!said && g === game) note(scores.board(g).A.top.length ? 'The list is busy. This is the last one I got.' : 'The list is not answering. Your own list still works.'); }); }
 }
@@ -1747,7 +1886,7 @@ $('resume').addEventListener('click', () => { audio.unlock(); audio.resume(); pa
 // ---------- 開始 ----------
 if (SOLO) { document.body.classList.add('solo'); $('games').hidden = true; $('quit').textContent = 'Back to start'; for (const id of ['more', 'more2']) { $(id).href = MORE_URL; if (/^http/.test(MORE_URL)) $(id).target = '_blank'; $(id).hidden = false; } }
 { const v = store.get('vol'); volume(/^[012]$/.test(v) ? +v : String(store.get('mute')) === '1' || SOLO ? 0 : 1); } goHome('open');
-// 網址後面加 #grapes、#ramen、#cinnamon、#grandma、#cappuccino、#monkey、#garbage、#plates 可以直接開到那一關（還沒點過畫面不能放歌，點了才放）
+// 網址後面加 #grapes、#ramen、#cinnamon、#grandma、#cappuccino、#monkey、#garbage、#plates、#sauna、#nod、#mate、#toast、#magpie、#thongs、#trolls、#pigs、#cheese、#cow、#icecream、#congrats、#taco、#thumbsup、#payforward 可以直接開到那一關（還沒點過畫面不能放歌，點了才放）
 const jump = () => { if (SOLO) return; const a = LIST.find(x => '#' + x.hash === location.hash); if (a && !scene.busy() && now() !== 'stamping') { toTitle(a, true); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } } }; jump(); addEventListener('hashchange', jump);
 const fonts = ['Bungee', 'Lilita', 'Elite', 'Bowlby'].map(f => document.fonts.load(`40px ${f}`, 'A1¡').catch(() => { }));
 Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 1500))]).then(() => { resize(); new ResizeObserver(resize).observe(stage); requestAnimationFrame(frame); document.body.classList.add('ready'); });
