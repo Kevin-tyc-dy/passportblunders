@@ -1106,6 +1106,31 @@ module.exports = {
   board: g => { const b = raw(g); return b.m >= month() ? b : { m: month(), M: { top: [], lands: [] }, A: b.A }; },
 };
 };
+// ===== visits.js =====
+MOD['visits.js'] = (module, require) => {
+// 來訪人數：同一支手機、同一頁、同一天，每一步（來訪、開始玩、玩完、送出成績）只算一次，記在同一份試算表的「來訪統計」
+// 只送出：哪一頁、走到哪一步、從哪一類網站來。不送手機代碼，也不送完整網址。送不出去就算了，不影響遊戲和成績
+// 自己的手機不要算：打開 passportblunders.com/?nocount 一次（要算回來：?count）。連結後面加 ?yt、?ig、?fb 可以直接標明來源
+const { BOARD_URL, SAMPLE, SOLO } = require('./config.js'), { store } = require('./scores.js');
+const page = SOLO ? 'g' : 'h', key = 'seen-' + page, today = () => new Date(Date.now() + 288e5).toISOString().slice(0, 10); // 和試算表一樣用台灣時間換日
+let seen = null, busy = false, off = !BOARD_URL || SAMPLE || !!navigator.webdriver || !!store.get('nocount'), from = 'x', tell = '', leaving = false; addEventListener('pagehide', () => { leaving = true; }); addEventListener('pageshow', () => { leaving = false; });
+const arr = a => Array.isArray(a) ? a : [], save = s => { if (seen === s) store.set(key, JSON.stringify(s)); };
+const load = () => { const d = today(); if (seen && seen.d === d) return seen; let o = null; try { o = JSON.parse(store.get(key)); } catch (e) { } return seen = o && o.d === d ? { d, ok: arr(o.ok), want: arr(o.want) } : { d, ok: [], want: [] }; }; // ok = 今天送過的，want = 還沒送成的
+function source() { // 從哪一類網站來
+  const q = /[?&](yt|ig|fb)\b/.exec(location.search); if (q) return q[1]; let h = ''; try { h = new URL(document.referrer).hostname; } catch (e) { } const u = navigator.userAgent, is = s => new RegExp('(^|\\.)(' + s + ')$').test(h);
+  if (h === location.hostname) return 'in'; if (is('youtube\\.com|youtu\\.be|com\\.google\\.android\\.youtube')) return 'yt'; if (is('instagram\\.com|com\\.instagram\\.android') || /Instagram/.test(u)) return 'ig'; if (is('facebook\\.com|fb\\.com|com\\.facebook\\.katana') || /FBA[NV]/.test(u)) return 'fb'; return h ? 'o' : 'x';
+}
+async function push() { // 一次只送一筆。先當作送到了再送，途中關掉網頁才不會下次又算一次；確定沒送到才放回去，下一步或下次打開再一起送
+  if (busy) return; busy = true; const s = load();
+  try { while (s.want.length) { const a = s.want; s.want = []; s.ok.push(...a); save(s); let j = null; try { const r = await fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ k: 'visit', s: page, a, f: from }), keepalive: true }); j = JSON.parse(await r.text()); } catch (e) { if (leaving) break; } if (!j || j.ok !== 1) { s.ok = s.ok.filter(x => !a.includes(x)); s.want = [...a, ...s.want]; save(s); break; } } } finally { busy = false; }
+}
+function mark(step) { if (off) return; try { const s = load(); for (const x of ['v', step]) if (!s.ok.includes(x) && !s.want.includes(x)) s.want.push(x); save(s); if (s.want.length) push().catch(() => { }); } catch (e) { } }
+try { // 自己的手機：網址加 ?nocount 就不算，?count 算回來
+  const m = /^\?(no)?count$/.exec(location.search); if (m) { const no = !!m[1]; store.set('nocount', no ? '1' : null); const kept = !!store.get('nocount'); tell = !no ? '這個瀏覽器會算進來訪人數' : kept ? '這個瀏覽器不會算進來訪人數' : '這個瀏覽器記不住設定，請換一般視窗再開一次'; off = no || !BOARD_URL || SAMPLE || !!navigator.webdriver; history.replaceState(null, '', location.pathname + location.hash); }
+  from = source();
+} catch (e) { }
+module.exports = { mark, tell: () => tell, debug: () => ({ off, from, seen }) };
+};
 // ===== countries.js =====
 MOD['countries.js'] = (module, require) => {
 /* 國旗圖來自 flag-icons 7.10.0
@@ -1700,7 +1725,7 @@ module.exports = { create };
 // ===== engine.js =====
 MOD['engine.js'] = (module, require) => {
 // 遊戲外殼：畫面大小、觸控、換畫面、暫停、靜音、蓋章、結果頁、分享。每一關自己的玩法在 levels/ 裡，護照首頁在 home.js
-const { MV_URL, GAME_URL, SOLO, MORE_URL } = require('./config.js'), L = require('./art/lib.js'), audio = require('./audio.js'), scores = require('./scores.js'), player = require('./player.js'), { store } = scores;
+const { MV_URL, GAME_URL, SOLO, MORE_URL } = require('./config.js'), L = require('./art/lib.js'), audio = require('./audio.js'), scores = require('./scores.js'), visits = require('./visits.js'), player = require('./player.js'), { store } = scores;
 const { LIST, SOON, PAGES, DISC, BY, grade } = require('./atlas.js'), album = require('./album.js');
 const $ = id => document.getElementById(id), stage = $('stage'), ctx = stage.getContext('2d'), rm = matchMedia('(prefers-reduced-motion: reduce)'), now = () => document.body.dataset.screen;
 const api = { audio, get reduced() { return rm.matches; }, buzz: p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } }, finish, stamped, footH: () => foot };
@@ -1762,10 +1787,11 @@ const G = require('./art/stamps.js').GRADE, name = a => a.land[0] + a.land.slice
 function toTitle(a, silent) { // 關卡介紹：旁邊自己示範一次
   pick(a); quiet(); result = null; screen('title'); level.home(); set(level); record(); $('name').textContent = a.name; $('how').textContent = a.how; $('play').textContent = a.go; showBest(); stage.setAttribute('aria-label', `${a.name}. ${a.how}`); if (silent !== true) chorus();
 }
-function begin() { audio.unlock(); $('hint').hidden = true; result = null; finger = null; screen('play'); if (audio.song.disc() !== DISC[A.ep - 1]) audio.song.use(DISC[A.ep - 1]); stage.focus({ preventScroll: true }); if (scene !== level) set(level); level.start(); }
+function begin() { visits.mark('p'); audio.unlock(); $('hint').hidden = true; result = null; finger = null; screen('play'); if (audio.song.disc() !== DISC[A.ep - 1]) audio.song.use(DISC[A.ep - 1]); stage.focus({ preventScroll: true }); if (scene !== level) set(level); level.start(); }
 function showBest() { const q = album.get(A.id), top = scores.top(A.id), es = A.id === 'es', goal = q.g < 3 ? `${A.marks[q.g] || ''} ${q.g || es ? A.unit(9) + ' for ' + G[q.g + 1] : ''}`.trim() : ''; $('best').textContent = SOLO && top ? `Your best: ${num(top)} points, ${mid('es', Math.max(...scores.runs('es').map(x => x.m)))}` : top || q.n ? `Your best: ${top ? num(top) + ' points' : q.n + ' ' + A.unit(q.n)}. ${goal ? 'Next: ' + goal : 'You are a legend.'}` : audio.level() ? 'Sound on! The song plays while you play.' : 'Quiet mode. Music is one tap away.'; $('best2').hidden = !scores.world && !top; }
 let place = 0, state = '', fresh = false;
 function finish(r) { // 一關結束：記成績，有新等級就先去蓋章
+  visits.mark('f');
   r.grade = grade(A, r); r.isBest = album.earn(A.id, r.grade, A.metric(r)); place = scores.keep(A.id, r, A.metric(r), A.id === 'es' ? r.rounds : [r.win ? 1 : 0, r.done, r.n, r.score]); if (album.due(A.id) && !SOLO) toStamp(A, r); /* 葡萄頁不蓋章，章會留在護照裡等他去蓋 */ else { fresh = filled = false; showResult(r); }
 }
 let waiting = null, had = false, filled = false; function toStamp(a, r = null) { pick(a); quiet(); waiting = r; if (audio.song.loaded(DISC[a.ep - 1])) audio.song.use(DISC[a.ep - 1]); had = album.full(album.page(a.id)); $('hint').hidden = true; audio.unlock(); stamping.begin(a.id); screen('stamping'); set(stamping); stage.setAttribute('aria-label', stamping.alt()); $('say').textContent = stamping.alt(); stage.focus({ preventScroll: true }); refrain(); }
@@ -1855,7 +1881,7 @@ function tab(p, a = all) {
 }
 let said = false; const say = s => { said = true; note(s); };
 $('join').addEventListener('submit', async e => { e.preventDefault(); const n = $('nick').textContent; if (!/^[A-Z]{4}$/.test(n)) return openName(true); if (scores.rude(n)) { say('Please pick four other letters.'); return; } state = 'sending'; $('send').disabled = true; say('Posting…'); const c = player.land(), g = game; if (!player.sure()) player.setLand(c); // 國旗顯示在旁邊、按了送出，才算選了這個國家
-  try { const j = await scores.send(g, n, c, player.wish()); if (j && j.ok) { state = 'sent'; $('join').hidden = true; $('scores').textContent = 'Ranking'; const at = scores.board(g).M.lands.findIndex(x => x[0] === c) + 1, k = j.res && j.res[g] || {}; if (g === game) { all = false; tab(pane); say((k.rank ? `You are number ${k.rank} in ${monthName(j.m)}!` : 'Posted. Not in the top 100 here yet.') + (at ? ` ${player.NAME[c]} is number ${at}.` : '')); const me = $('list').querySelector('.me'); me && me.scrollIntoView({ block: 'nearest' }); } } else { state = ''; say(j && j.err === 'name' ? 'Please pick four other letters.' : 'This score could not be posted.'); } } catch (x) { state = 'sent'; $('join').hidden = true; say('The list is busy. Your score is saved here and will be sent next time you play.'); }
+  try { const j = await scores.send(g, n, c, player.wish()); if (j && j.ok) { visits.mark('s'); state = 'sent'; $('join').hidden = true; $('scores').textContent = 'Ranking'; const at = scores.board(g).M.lands.findIndex(x => x[0] === c) + 1, k = j.res && j.res[g] || {}; if (g === game) { all = false; tab(pane); say((k.rank ? `You are number ${k.rank} in ${monthName(j.m)}!` : 'Posted. Not in the top 100 here yet.') + (at ? ` ${player.NAME[c]} is number ${at}.` : '')); const me = $('list').querySelector('.me'); me && me.scrollIntoView({ block: 'nearest' }); } } else { state = ''; say(j && j.err === 'name' ? 'Please pick four other letters.' : 'This score could not be posted.'); } } catch (x) { state = 'sent'; $('join').hidden = true; say('The list is busy. Your score is saved here and will be sent next time you play.'); }
   $('send').disabled = false; });
 function openScores(g) { said = false; game = g; if (state === 'sent') state = ''; $('tabs').hidden = !scores.world; $('sample').hidden = !scores.sample; showExtras(); $('scorebox').showModal(); tab(scores.world ? 'world' : 'mine', false); }
 $('scores').addEventListener('click', () => openScores(A.id)); $('best2').addEventListener('click', () => openScores(A.id)); $('ranks').addEventListener('click', () => openScores('all')); for (const [id, p, a] of [['tabWorld', 'world'], ['tabLands', 'lands'], ['tabMine', 'mine'], ['tabMonth', null, false], ['tabAll', null, true]]) $(id).addEventListener('click', () => { said = false; tab(p || pane, a); });
@@ -1889,9 +1915,9 @@ if (SOLO) { document.body.classList.add('solo'); $('games').hidden = true; $('qu
 // 網址後面加 #grapes、#ramen、#cinnamon、#grandma、#cappuccino、#monkey、#garbage、#plates、#sauna、#nod、#mate、#toast、#magpie、#thongs、#trolls、#pigs、#cheese、#cow、#icecream、#congrats、#taco、#thumbsup、#payforward 可以直接開到那一關（還沒點過畫面不能放歌，點了才放）
 const jump = () => { if (SOLO) return; const a = LIST.find(x => '#' + x.hash === location.hash); if (a && !scene.busy() && now() !== 'stamping') { toTitle(a, true); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } } }; jump(); addEventListener('hashchange', jump);
 const fonts = ['Bungee', 'Lilita', 'Elite', 'Bowlby'].map(f => document.fonts.load(`40px ${f}`, 'A1¡').catch(() => { }));
-Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 1500))]).then(() => { resize(); new ResizeObserver(resize).observe(stage); requestAnimationFrame(frame); document.body.classList.add('ready'); });
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 1500))]).then(() => { resize(); new ResizeObserver(resize).observe(stage); requestAnimationFrame(frame); document.body.classList.add('ready'); visits.mark('v'); if (visits.tell()) { const n = el('div', visits.tell()); n.style.cssText = 'position:fixed;left:16px;right:16px;top:38%;z-index:99;padding:18px;border-radius:14px;background:#fff6dc;color:#2a1820;border:3px solid #2a1820;font:700 18px/1.5 system-ui,sans-serif;text-align:center'; document.body.append(n); setTimeout(() => n.remove(), 6000); } });
 addEventListener('DOMContentLoaded', () => audio.loadSong('song')); if (document.readyState !== 'loading') audio.loadSong('song'); // 歌排在頁面最後，畫面先出來
-window.PB = { get level() { return level; }, get scene() { return scene; }, get id() { return A.id; }, home, stamping, album, audio, scores, player, get view() { return view; }, get result() { return result; }, get picture() { return picture; }, step(dt, n = 1, show = true) { manual = true; while (n--) scene.update(dt); if (show) draw(); }, run() { manual = false; } }; // 測試用
+window.PB = { get level() { return level; }, get scene() { return scene; }, get id() { return A.id; }, home, stamping, album, audio, scores, player, get view() { return view; }, get result() { return result; }, get picture() { return picture; }, visits, step(dt, n = 1, show = true) { manual = true; while (n--) scene.update(dt); if (show) draw(); }, run() { manual = false; } }; // 測試用
 };
 load('engine.js');
 }
