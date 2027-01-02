@@ -1111,6 +1111,7 @@ MOD['visits.js'] = (module, require) => {
 // 來訪人數：同一支手機、同一頁、同一天，每一步（來訪、開始玩、玩完、送出成績）只算一次，記在同一份試算表的「來訪統計」
 // 只送出：哪一頁、走到哪一步、從哪一類網站來。不送手機代碼，也不送完整網址。送不出去就算了，不影響遊戲和成績
 // 自己的手機不要算：打開 passportblunders.com/?nocount 一次（要算回來：?count）。連結後面加 ?yt、?ig、?fb 可以直接標明來源
+// 想知道試算表有沒有在記：打開 passportblunders.com/?check（或 /grapes/?check），會送一筆測試，把試算表的回答寫在畫面上
 const { BOARD_URL, SAMPLE, SOLO } = require('./config.js'), { store } = require('./scores.js');
 const page = SOLO ? 'g' : 'h', key = 'seen-' + page, today = () => new Date(Date.now() + 288e5).toISOString().slice(0, 10); // 和試算表一樣用台灣時間換日
 let seen = null, busy = false, off = !BOARD_URL || SAMPLE || !!navigator.webdriver || !!store.get('nocount'), from = 'x', tell = '', leaving = false; addEventListener('pagehide', () => { leaving = true; }); addEventListener('pageshow', () => { leaving = false; });
@@ -1129,7 +1130,13 @@ try { // 自己的手機：網址加 ?nocount 就不算，?count 算回來
   const m = /^\?(no)?count$/.exec(location.search); if (m) { const no = !!m[1]; store.set('nocount', no ? '1' : null); const kept = !!store.get('nocount'); tell = !no ? '這個瀏覽器會算進來訪人數' : kept ? '這個瀏覽器不會算進來訪人數' : '這個瀏覽器記不住設定，請換一般視窗再開一次'; off = no || !BOARD_URL || SAMPLE || !!navigator.webdriver; history.replaceState(null, '', location.pathname + location.hash); }
   from = source();
 } catch (e) { }
-module.exports = { mark, tell: () => tell, debug: () => ({ off, from, seen }) };
+async function check() { // 測試：不管這個瀏覽器算不算，都送一筆「其他網站」的來訪，把結果寫成一句話；平常的兩種送法各試一次
+  if (!/^\?check$/.test(location.search) || !BOARD_URL || SAMPLE) return ''; let why = '', j = null;
+  for (const keepalive of [true, false]) { try { const r = await fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ k: 'visit', s: page, a: ['v'], f: 'o' }), keepalive }), s = await r.text(); try { j = JSON.parse(s); } catch (e) { why += ` 回答看不懂（${r.status}）：${s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)}`; continue; } break; } catch (e) { why += ` ${keepalive ? '第一種' : '第二種'}送法失敗：${e.name} ${e.message}`; } }
+  const me = navigator.webdriver ? '自動操作的瀏覽器，平常不算' : store.get('nocount') ? '設成不算' : '會算';
+  return (j && j.ok === 1 ? `試算表收到了（第 ${j.v} 版）。「來訪統計」今天那一列，${SOLO ? '葡萄頁' : '首頁'}來訪和「其他網站」會各多 1。` : j ? `試算表沒有收下：${j.err}` : '送不到試算表。') + why + ` 這個瀏覽器：${me}`;
+}
+module.exports = { check, mark, tell: () => tell, debug: () => ({ off, from, seen }) };
 };
 // ===== countries.js =====
 MOD['countries.js'] = (module, require) => {
@@ -4960,7 +4967,7 @@ if (SOLO) { document.body.classList.add('solo'); $('games').hidden = true; $('qu
 // 網址後面加 #grapes、#ramen、#cinnamon、#grandma、#cappuccino、#monkey、#garbage、#plates、#sauna、#nod、#mate、#toast、#magpie、#thongs、#trolls、#pigs、#cheese、#cow、#icecream、#congrats、#taco、#thumbsup、#payforward 可以直接開到那一關（還沒點過畫面不能放歌，點了才放）
 const jump = () => { if (SOLO) return; const a = LIST.find(x => '#' + x.hash === location.hash); if (a && !scene.busy() && now() !== 'stamping') { toTitle(a, true); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } } }; jump(); addEventListener('hashchange', jump);
 const fonts = ['Bungee', 'Lilita', 'Elite', 'Bowlby'].map(f => document.fonts.load(`40px ${f}`, 'A1¡').catch(() => { }));
-Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 1500))]).then(() => { resize(); new ResizeObserver(resize).observe(stage); requestAnimationFrame(frame); document.body.classList.add('ready'); visits.mark('v'); if (visits.tell()) { const n = el('div', visits.tell()); n.style.cssText = 'position:fixed;left:16px;right:16px;top:38%;z-index:99;padding:18px;border-radius:14px;background:#fff6dc;color:#2a1820;border:3px solid #2a1820;font:700 18px/1.5 system-ui,sans-serif;text-align:center'; document.body.append(n); setTimeout(() => n.remove(), 6000); } });
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 1500))]).then(() => { resize(); new ResizeObserver(resize).observe(stage); requestAnimationFrame(frame); document.body.classList.add('ready'); visits.mark('v'); const card = (s, ms) => { if (!s) return; const n = el('div', s); n.style.cssText = 'position:fixed;left:16px;right:16px;top:38%;z-index:99;padding:18px;border-radius:14px;background:#fff6dc;color:#2a1820;border:3px solid #2a1820;font:700 18px/1.5 system-ui,sans-serif;text-align:center'; document.body.append(n); setTimeout(() => n.remove(), ms); }; card(visits.tell(), 6000); visits.check().then(s => card(s, 60000)).catch(() => { }); });
 addEventListener('DOMContentLoaded', () => audio.loadSong('song')); if (document.readyState !== 'loading') audio.loadSong('song'); // 歌排在頁面最後，畫面先出來
 window.PB = { get level() { return level; }, get scene() { return scene; }, get id() { return A.id; }, home, stamping, album, audio, scores, player, get view() { return view; }, get result() { return result; }, get picture() { return picture; }, visits, step(dt, n = 1, show = true) { manual = true; while (n--) scene.update(dt); if (show) draw(); }, run() { manual = false; } }; // 測試用
 };
